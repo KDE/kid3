@@ -4,8 +4,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2026-11-15 06:28-0300\n"
-"Last-Translator: Marcus Gama <marcus.gama@kde.org>\n"
+"PO-Revision-Date: 2026-11-28 07:26-0300\n"
+"Last-Translator: Marcus Gama <marcus.gama@gmail.com>\n"
 "Language-Team: Brazilian Portuguese <kde-i18n-pt_BR@kde.org>\n"
 "Language: pt_BR\n"
 "MIME-Version: 1.0\n"
@@ -13,7 +13,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Qt-Contexts: true\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Lokalize 26.08.2\n"
+"X-Generator: Lokalize 26.08.3\n"
 
 #: src/app/cli/clicommand.cpp:345
 msgctxt "CliCommand|"
@@ -7174,12 +7174,9 @@ msgid "WAV files with lowercase id3 chunk"
 msgstr "Arquivos WAV com fragmento id3 em minúsculas"
 
 #: src/qml/app/SettingsPage.qml:80
-#, fuzzy
-#| msgctxt "ConfigDialogPages|"
-#| msgid "Mar&k standard violations"
 msgctxt "SettingsPage|"
 msgid "Mark standard violations"
-msgstr "Mar&car violações padrão"
+msgstr "Marcar violações padrão"
 
 #: src/qml/app/SettingsPage.qml:85
 msgctxt "SettingsPage|"

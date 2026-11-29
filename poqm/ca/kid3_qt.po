@@ -8,7 +8,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: kid3\n"
-"PO-Revision-Date: 2026-11-19 17:28+0100\n"
+"PO-Revision-Date: 2026-11-28 08:57+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
 "Language: ca\n"
@@ -7188,12 +7188,9 @@ msgid "WAV files with lowercase id3 chunk"
 msgstr "Fitxers WAV amb el bloc id3 en minúscules"
 
 #: src/qml/app/SettingsPage.qml:80
-#, fuzzy
-#| msgctxt "ConfigDialogPages|"
-#| msgid "Mar&k standard violations"
 msgctxt "SettingsPage|"
 msgid "Mark standard violations"
-msgstr "Mar&ca les infraccions de l'estàndard"
+msgstr "Marca les infraccions de l'estàndard"
 
 #: src/qml/app/SettingsPage.qml:85
 msgctxt "SettingsPage|"

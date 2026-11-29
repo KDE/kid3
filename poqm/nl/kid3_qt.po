@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: Kid3 3.8.1\n"
 "Report-Msgid-Bugs-To: http://sourceforge.net/p/kid3/bugs/\n"
 "POT-Creation-Date: 2019-12-14 08:42+0100\n"
-"PO-Revision-Date: 2026-11-16 13:51+0100\n"
+"PO-Revision-Date: 2026-11-28 14:54+0100\n"
 "Last-Translator: freek <freekdekruijf@kde.nl>\n"
 "Language-Team: \n"
 "Language: nl\n"
@@ -7183,12 +7183,9 @@ msgid "WAV files with lowercase id3 chunk"
 msgstr "WAV-bestanden met kleine letters id3-chunk"
 
 #: src/qml/app/SettingsPage.qml:80
-#, fuzzy
-#| msgctxt "ConfigDialogPages|"
-#| msgid "Mar&k standard violations"
 msgctxt "SettingsPage|"
 msgid "Mark standard violations"
-msgstr "Mar&keer schendingen van de standaard"
+msgstr "Markeer schendingen van de standaard"
 
 #: src/qml/app/SettingsPage.qml:85
 msgctxt "SettingsPage|"
