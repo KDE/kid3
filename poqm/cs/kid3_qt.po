@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: Kid3 3.8.1\n"
 "Report-Msgid-Bugs-To: http://sourceforge.net/p/kid3/bugs/\n"
 "POT-Creation-Date: 2019-12-14 08:42+0100\n"
-"PO-Revision-Date: 2026-11-15 11:30+0100\n"
+"PO-Revision-Date: 2026-11-29 12:31+0100\n"
 "Last-Translator: Libor Filípek <libor.filipek@gmail.com>\n"
 "Language-Team: Czech <kde-i18n-doc@kde.org>\n"
 "Language: cs\n"
@@ -7186,12 +7186,9 @@ msgid "WAV files with lowercase id3 chunk"
 msgstr "Soubory WAV s blokem id3 s malými písmeny"
 
 #: src/qml/app/SettingsPage.qml:80
-#, fuzzy
-#| msgctxt "ConfigDialogPages|"
-#| msgid "Mar&k standard violations"
 msgctxt "SettingsPage|"
 msgid "Mark standard violations"
-msgstr "Označte &porušení standardu"
+msgstr "Označit porušení norem"
 
 #: src/qml/app/SettingsPage.qml:85
 msgctxt "SettingsPage|"

@@ -7174,12 +7174,9 @@ msgid "WAV files with lowercase id3 chunk"
 msgstr "WAV ფაილების, რომლის id3 ფრაგმენტი პატარა ასოებითაა"
 
 #: src/qml/app/SettingsPage.qml:80
-#, fuzzy
-#| msgctxt "ConfigDialogPages|"
-#| msgid "Mar&k standard violations"
 msgctxt "SettingsPage|"
 msgid "Mark standard violations"
-msgstr "სტანდარტული დარღვევების მონი&შვნა"
+msgstr "სტანდარტული დარღვევების მონიშვნა"
 
 #: src/qml/app/SettingsPage.qml:85
 msgctxt "SettingsPage|"
