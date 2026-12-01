@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: Kid3 3.8.1\n"
 "Report-Msgid-Bugs-To: http://sourceforge.net/p/kid3/bugs/\n"
 "POT-Creation-Date: 2019-12-14 08:42+0100\n"
-"PO-Revision-Date: 2026-11-26 18:14+0300\n"
+"PO-Revision-Date: 2026-11-30 21:29+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -4112,7 +4112,7 @@ msgstr "Küçük id3 parça ile &WAV dosyalarını"
 #: src/gui/dialogs/configdialogpages.cpp:214
 msgctxt "ConfigDialogPages|"
 msgid "Mar&k standard violations"
-msgstr "&Standartların işaret ihlalleri"
+msgstr "&Standart ihlallerini imle"
 
 #: src/gui/dialogs/configdialogpages.cpp:236
 msgctxt "ConfigDialogPages|"
@@ -7180,12 +7180,9 @@ msgid "WAV files with lowercase id3 chunk"
 msgstr "Küçük id3 parça ile WAV dosyalarını"
 
 #: src/qml/app/SettingsPage.qml:80
-#, fuzzy
-#| msgctxt "ConfigDialogPages|"
-#| msgid "Mar&k standard violations"
 msgctxt "SettingsPage|"
 msgid "Mark standard violations"
-msgstr "&Standartların işaret ihlalleri"
+msgstr "Standart ihlallerini imle"
 
 #: src/qml/app/SettingsPage.qml:85
 msgctxt "SettingsPage|"
