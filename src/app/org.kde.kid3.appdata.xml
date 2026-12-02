@@ -366,6 +366,7 @@
           <li xml:lang="sv">Import av Discogs.</li>
           <li xml:lang="tr">Discogs içe aktarma desteği</li>
           <li xml:lang="uk">Імпортування з Discogs.</li>
+          <li xml:lang="zh-CN">Discogs 导入。</li>
           <li xml:lang="zh-TW">Discogs 匯入。</li>
           <li>Remove id3lib metadata plugin.</li>
           <li xml:lang="ar">إزالة الملحق id3lib للبيانات الوصفية.</li>
@@ -385,6 +386,7 @@
           <li xml:lang="sv">Ta bort id3lib metadatainsticksprogram.</li>
           <li xml:lang="tr">idlib3 üst veri eklentisini kaldır</li>
           <li xml:lang="uk">Вилучено додаток метаданих id3lib.</li>
+          <li xml:lang="zh-CN">删除 id3lib 元数据插件。</li>
           <li xml:lang="zh-TW">移除 id3lib 中繼資料外掛程式。</li>
           <li>Support frame names containing dots in kid3-cli.</li>
           <li xml:lang="ar">دعم أسماء الإطارات التي تحتوي على نقاط في kid3-cli.</li>
@@ -404,6 +406,7 @@
           <li xml:lang="sv">Stöd ramnamn som innehåller punkter i kid3-cli.</li>
           <li xml:lang="tr">kid3-cli içinde nokta içeren kare adlarını destekle</li>
           <li xml:lang="uk">Реалізовано підтримку назв кадрів, що місять крапки у kid3-cli.</li>
+          <li xml:lang="zh-CN">在 kid3-cli 中支持包含点的帧名称。</li>
           <li xml:lang="zh-TW">在 kid3-cli 中支援包含 "." 的音框名稱</li>
           <li>CI builds for Windows and Android.</li>
           <li xml:lang="ar">إصدارات CI لنظامي التشغيل ويندوز وأندرويد.</li>
@@ -423,6 +426,7 @@
           <li xml:lang="sv">CI-byggen för Windows och Android.</li>
           <li xml:lang="tr">Windows ve Android için CI yapıları</li>
           <li xml:lang="uk">Збірки неперервної інтеграції для Windows і Android.</li>
+          <li xml:lang="zh-CN">针对 Windows 和 Android 的 CI 构建。</li>
           <li xml:lang="zh-TW">Windows 及 Android 的 CI 建置。</li>
         </ul>
       </description>
@@ -472,6 +476,7 @@
           <li xml:lang="sv">MP4: Rätta att tillägg av en atom skapar en atom som har felaktigt namn med stora bokstäver.</li>
           <li xml:lang="tr">MP4: Yanlış BÜYÜK harf ile atom eklemeyi düzelt</li>
           <li xml:lang="uk">MP4: виправлено помилку, пов'язану із тим, що додавання атому створювало атом із помилковою назвою верхнім регістром символів.</li>
+          <li xml:lang="zh-CN">MP4：修复添加原子时创建了名称大写错误的原子。</li>
           <li>Support timestamps larger than 24h for chapters and synchronized lyrics.</li>
           <li xml:lang="ar">دعم الطوابع الزمنية التي تتجاوز 24 ساعة للفصول وكلمات الأغاني المتزامنة.</li>
           <li xml:lang="ca">Admet marques de temps més grans de 24 h per a capítols i lletres sincronitzades.</li>
@@ -490,6 +495,7 @@
           <li xml:lang="sv">Stöd tidsstämplar större än 24 timmar för kapitel och synkroniserad sångtext.</li>
           <li xml:lang="tr">Fasıllar ve eşzamanlı şarkı sözleri için 24 saatten daha büyük zaman damgalarını destekle</li>
           <li xml:lang="uk">Реалізовано підтримку часових позначок, більших за 24 години для глав і синхронізованих слів пісень.</li>
+          <li xml:lang="zh-CN">支持章节和同步歌词的时间戳超过24小时。</li>
           <li>Android: Build for F-Droid.</li>
           <li xml:lang="ar">أندرويد: إصدار مخصص لـ F-Droid.</li>
           <li xml:lang="ca">Android: construcció per a F-Droid.</li>
@@ -508,6 +514,7 @@
           <li xml:lang="sv">Android: Bygg för F-Droid.</li>
           <li xml:lang="tr">Android: F-Droid için yap</li>
           <li xml:lang="uk">Android: збірка для F-Droid.</li>
+          <li xml:lang="zh-CN">Android：为 F-Droid 构建。</li>
           <li xml:lang="zh-TW">Android：為 F-Droid 編譯。</li>
           <li>Windows: Cross building on Linux.</li>
           <li xml:lang="ar">ويندوز: تجميع وبناء التطبيق لويندوز على لينكس.</li>
@@ -527,6 +534,7 @@
           <li xml:lang="sv">Windows: Korsbygge för Linux.</li>
           <li xml:lang="tr">Windows: Linux üzerinde çapraz yapı</li>
           <li xml:lang="uk">Windows: перехресне збирання на Linux.</li>
+          <li xml:lang="zh-CN">Windows：在 Linux 上进行交叉构建。</li>
           <li xml:lang="zh-TW">Windows：從 Linux 進行跨平台編譯。</li>
         </ul>
       </description>
