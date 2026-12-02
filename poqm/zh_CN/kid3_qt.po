@@ -1037,7 +1037,7 @@ msgstr "快捷键(&K)"
 #: src/app/qt/configdialog.cpp:103
 msgctxt "ConfigDialog|"
 msgid "Keyboard Shortcuts"
-msgstr ""
+msgstr "键盘快捷键"
 
 #: src/app/qt/configdialog.cpp:120
 msgctxt "ConfigDialog|"
@@ -1651,7 +1651,7 @@ msgctxt "ShortcutsDelegateEditor|"
 msgid ""
 "Press the new key combination. Press Tab to go to the Clear and Reset "
 "buttons."
-msgstr ""
+msgstr "按下新的按键组合。按 Tab 键进入清除和重置按钮。"
 
 #: src/app/qt/shortcutsdelegate.cpp:230
 msgctxt "ShortcutsDelegateEditor|"
@@ -1661,7 +1661,7 @@ msgstr "清除"
 #: src/app/qt/shortcutsdelegate.cpp:231
 msgctxt "ShortcutsDelegateEditor|"
 msgid "Remove the keyboard shortcut"
-msgstr ""
+msgstr "移除键盘快捷键"
 
 #: src/app/qt/shortcutsdelegate.cpp:238
 msgctxt "ShortcutsDelegateEditor|"
@@ -1671,18 +1671,18 @@ msgstr "重置"
 #: src/app/qt/shortcutsdelegate.cpp:240
 msgctxt "ShortcutsDelegateEditor|"
 msgid "Restore the default keyboard shortcut"
-msgstr ""
+msgstr "恢复默认键盘快捷键"
 
 #: src/app/qt/shortcutsmodel.cpp:103
 #, qt-format
 msgctxt "ShortcutsModel|"
 msgid "Shortcut: %1. Press Return or F2 to edit."
-msgstr ""
+msgstr "快捷方式：%1。按回车或 F2 进行编辑。"
 
 #: src/app/qt/shortcutsmodel.cpp:104
 msgctxt "ShortcutsModel|"
 msgid "none"
-msgstr ""
+msgstr "无"
 
 #: src/app/qt/shortcutsmodel.cpp:120
 msgctxt "ShortcutsModel|"
@@ -1692,7 +1692,7 @@ msgstr "按 F2 或双击来编辑列表内容。"
 #: src/app/qt/shortcutsmodel.cpp:123
 msgctxt "ShortcutsModel|"
 msgid "Press Return or F2 to edit."
-msgstr ""
+msgstr "按回车键或 F2 编辑。"
 
 #: src/app/qt/shortcutsmodel.cpp:199
 msgctxt "ShortcutsModel|"
@@ -2487,7 +2487,7 @@ msgstr "文件夹"
 #: src/core/model/taggedfilesystemmodel.cpp:125
 msgctxt "TaggedFileSystemModel|"
 msgid "Modified"
-msgstr ""
+msgstr "已修改"
 
 #: src/core/model/tagsearcher.cpp:198
 msgctxt "TagSearcher|"
@@ -4414,7 +4414,7 @@ msgstr "可用的插件(&V)"
 #: src/gui/dialogs/configdialogpages.cpp:709
 msgctxt "ConfigDialogPages|"
 msgid "Available Plugins"
-msgstr ""
+msgstr "可用插件"
 
 #: src/gui/dialogs/configdialogpages.cpp:720
 msgctxt "ConfigDialogPages|"
@@ -5216,40 +5216,40 @@ msgstr "关闭(&C)"
 #: src/gui/forms/accessibilityhelper.cpp:413
 msgctxt "AccessibilityHelper|"
 msgid "checked"
-msgstr ""
+msgstr "确保"
 
 #: src/gui/forms/accessibilityhelper.cpp:131
 msgctxt "AccessibilityHelper|"
 msgid "partially checked"
-msgstr ""
+msgstr "部分选中"
 
 #: src/gui/forms/accessibilityhelper.cpp:135
 #: src/gui/forms/accessibilityhelper.cpp:415
 msgctxt "AccessibilityHelper|"
 msgid "not checked"
-msgstr ""
+msgstr "未检查"
 
 #: src/gui/forms/accessibilityhelper.cpp:401
 msgctxt "AccessibilityHelper|"
 msgid "menu"
-msgstr ""
+msgstr "菜单"
 
 #: src/gui/forms/accessibilityhelper.cpp:402
 #, qt-format
 msgctxt "AccessibilityHelper|"
 msgid "%n items"
 msgid_plural "%n items"
-msgstr[0] ""
+msgstr[0] "%n 项"
 
 #: src/gui/forms/accessibilityhelper.cpp:419
 msgctxt "AccessibilityHelper|"
 msgid "submenu"
-msgstr ""
+msgstr "子菜单"
 
 #: src/gui/forms/accessibilityhelper.cpp:423
 msgctxt "AccessibilityHelper|"
 msgid "dimmed"
-msgstr ""
+msgstr "变暗"
 
 #: src/gui/forms/basemainwindow.cpp:116
 msgctxt "BaseMainWindowImpl|"
@@ -5522,7 +5522,7 @@ msgstr "无法执行 "
 #: src/gui/forms/kid3form.cpp:272
 msgctxt "Kid3Form|"
 msgid "Main Form"
-msgstr ""
+msgstr "主要形式"
 
 #: src/gui/forms/kid3form.cpp:292
 msgctxt "Kid3Form|"
@@ -5532,7 +5532,7 @@ msgstr "Kid3"
 #: src/gui/forms/kid3form.cpp:317
 msgctxt "Kid3Form|"
 msgid "File list"
-msgstr ""
+msgstr "文件列表"
 
 #: src/gui/forms/kid3form.cpp:318
 msgctxt "Kid3Form|"
@@ -5542,7 +5542,7 @@ msgstr "目录列表"
 #: src/gui/forms/kid3form.cpp:349
 msgctxt "Kid3Form|"
 msgid "Collapse or expand section 'File'"
-msgstr ""
+msgstr "折叠或展开“文件”部分"
 
 #: src/gui/forms/kid3form.cpp:354 src/gui/forms/kid3form.cpp:1317
 #: src/gui/forms/kid3form.cpp:1318
@@ -5604,7 +5604,7 @@ msgstr "由文件名生成标签%1"
 #, qt-format
 msgctxt "Kid3Form|"
 msgid "Collapse or expand section 'Tag %1'"
-msgstr ""
+msgstr "折叠或展开部分“标签 %1”"
 
 #: src/gui/forms/kid3form.cpp:477 src/gui/forms/kid3form.cpp:939
 #, qt-format
@@ -5917,7 +5917,7 @@ msgstr "关闭"
 #: src/gui/widgets/playtoolbar.cpp:155
 msgctxt "PlayToolBar|"
 msgid "Seek to position"
-msgstr ""
+msgstr "寻求定位"
 
 #: src/gui/widgets/playtoolbar.cpp:164
 msgctxt "PlayToolBar|"
@@ -7166,12 +7166,9 @@ msgid "WAV files with lowercase id3 chunk"
 msgstr "小写id3块WAV文件"
 
 #: src/qml/app/SettingsPage.qml:80
-#, fuzzy
-#| msgctxt "ConfigDialogPages|"
-#| msgid "Mar&k standard violations"
 msgctxt "SettingsPage|"
 msgid "Mark standard violations"
-msgstr "违反标准的标准(&K)"
+msgstr ""
 
 #: src/qml/app/SettingsPage.qml:85
 msgctxt "SettingsPage|"
