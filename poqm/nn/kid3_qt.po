@@ -7242,8 +7242,6 @@ msgstr "Skriv namn på ID3-blokk med små bokstavar for wav-filer"
 
 #: src/qml/app/SettingsPage.qml:80
 #, fuzzy
-#| msgctxt "ConfigDialogPages|"
-#| msgid "Mar&k standard violations"
 msgctxt "SettingsPage|"
 msgid "Mark standard violations"
 msgstr "Mar&ker avvik frå standarden"
