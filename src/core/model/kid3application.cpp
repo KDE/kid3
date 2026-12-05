@@ -838,6 +838,12 @@ bool Kid3Application::openDirectory(const QStringList& paths, bool fileCheck)
   QStringList filePaths;
   QStringList dirComponents;
   for (QString path : pathList) {
+#ifdef Q_OS_DARWIN
+    // Paths from the Finder (e.g. "Open with") are in the form stored on disk,
+    // often NFD, whereas the file system model uses NFC names
+    // (QFile::decodeName()). Normalize to avoid duplicate nodes.
+    path = path.normalized(QString::NormalizationForm_C);
+#endif
     if (!path.isEmpty()) {
       QFileInfo fileInfo(path);
       if (path.startsWith(QLatin1Char(':')) && !fileInfo.exists()) {
