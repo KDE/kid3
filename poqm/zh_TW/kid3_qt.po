@@ -2454,17 +2454,17 @@ msgctxt "FrameTableModel|"
 msgid "Data"
 msgstr "資料"
 
-#: src/core/model/kid3application.cpp:1063
+#: src/core/model/kid3application.cpp:1069
 msgctxt "Kid3Application|"
 msgid "Saving folder..."
 msgstr "儲存資料夾…"
 
-#: src/core/model/kid3application.cpp:1269
+#: src/core/model/kid3application.cpp:1275
 msgctxt "Kid3Application|"
 msgid "Selection"
 msgstr "選擇區"
 
-#: src/core/model/kid3application.cpp:3481
+#: src/core/model/kid3application.cpp:3487
 msgctxt "Kid3Application|"
 msgid "All Files"
 msgstr "所有檔案"

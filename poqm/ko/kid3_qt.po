@@ -2439,17 +2439,17 @@ msgctxt "FrameTableModel|"
 msgid "Data"
 msgstr "데이터"
 
-#: src/core/model/kid3application.cpp:1063
+#: src/core/model/kid3application.cpp:1069
 msgctxt "Kid3Application|"
 msgid "Saving folder..."
 msgstr "폴더 저장 중..."
 
-#: src/core/model/kid3application.cpp:1269
+#: src/core/model/kid3application.cpp:1275
 msgctxt "Kid3Application|"
 msgid "Selection"
 msgstr "선택"
 
-#: src/core/model/kid3application.cpp:3481
+#: src/core/model/kid3application.cpp:3487
 msgctxt "Kid3Application|"
 msgid "All Files"
 msgstr "모든 파일"

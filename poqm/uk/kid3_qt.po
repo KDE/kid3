@@ -2448,17 +2448,17 @@ msgctxt "FrameTableModel|"
 msgid "Data"
 msgstr "Дані"
 
-#: src/core/model/kid3application.cpp:1063
+#: src/core/model/kid3application.cpp:1069
 msgctxt "Kid3Application|"
 msgid "Saving folder..."
 msgstr "Зберігаємо теку…"
 
-#: src/core/model/kid3application.cpp:1269
+#: src/core/model/kid3application.cpp:1275
 msgctxt "Kid3Application|"
 msgid "Selection"
 msgstr "Вибір"
 
-#: src/core/model/kid3application.cpp:3481
+#: src/core/model/kid3application.cpp:3487
 msgctxt "Kid3Application|"
 msgid "All Files"
 msgstr "усі файли"

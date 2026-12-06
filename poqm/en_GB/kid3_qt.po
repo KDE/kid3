@@ -2443,17 +2443,17 @@ msgctxt "FrameTableModel|"
 msgid "Data"
 msgstr "Data"
 
-#: src/core/model/kid3application.cpp:1063
+#: src/core/model/kid3application.cpp:1069
 msgctxt "Kid3Application|"
 msgid "Saving folder..."
 msgstr "Saving folder..."
 
-#: src/core/model/kid3application.cpp:1269
+#: src/core/model/kid3application.cpp:1275
 msgctxt "Kid3Application|"
 msgid "Selection"
 msgstr "Selection"
 
-#: src/core/model/kid3application.cpp:3481
+#: src/core/model/kid3application.cpp:3487
 msgctxt "Kid3Application|"
 msgid "All Files"
 msgstr "All Files"

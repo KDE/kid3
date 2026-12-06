@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: Kid3 3.8.1\n"
 "Report-Msgid-Bugs-To: http://sourceforge.net/p/kid3/bugs/\n"
 "POT-Creation-Date: 2019-12-14 08:42+0100\n"
-"PO-Revision-Date: 2026-11-30 21:29+0300\n"
+"PO-Revision-Date: 2026-12-05 21:32+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -2321,17 +2321,17 @@ msgstr "Künye 2"
 #: src/core/model/filefilter.cpp:108
 msgctxt "@default|"
 msgid "True if strings are equal"
-msgstr "Diziler eşitse doğru"
+msgstr "Dizgeler eşitse doğru"
 
 #: src/core/model/filefilter.cpp:114
 msgctxt "@default|"
 msgid "True if string contains substring"
-msgstr "Dizi, alt dizi içeriyorsa doğru"
+msgstr "Dizge, alt dizge içeriyorsa doğru"
 
 #: src/core/model/filefilter.cpp:121
 msgctxt "@default|"
 msgid "True if string matches regexp"
-msgstr "Dizi, düzenli ifade ile eşleşiyorsa doğru"
+msgstr "Dizge, düzenli ifade ile eşleşiyorsa doğru"
 
 #: src/core/model/filefilter.cpp:127
 msgctxt "@default|"
@@ -2448,17 +2448,17 @@ msgctxt "FrameTableModel|"
 msgid "Data"
 msgstr "Veri"
 
-#: src/core/model/kid3application.cpp:1063
+#: src/core/model/kid3application.cpp:1069
 msgctxt "Kid3Application|"
 msgid "Saving folder..."
 msgstr "Klasör kaydediliyor…"
 
-#: src/core/model/kid3application.cpp:1269
+#: src/core/model/kid3application.cpp:1275
 msgctxt "Kid3Application|"
 msgid "Selection"
 msgstr "Seçim"
 
-#: src/core/model/kid3application.cpp:3481
+#: src/core/model/kid3application.cpp:3487
 msgctxt "Kid3Application|"
 msgid "All Files"
 msgstr "Tüm Dosyalar"
@@ -3715,7 +3715,7 @@ msgstr "12 karakterden oluşan bir ISRC kodu olmalı"
 #: src/core/tags/framenotice.cpp:201
 msgctxt "@default|"
 msgid "Must be list of strings separated by '|'"
-msgstr "“|” ile ayrılmış dizi listesi olmalı"
+msgstr "“|” ile ayrılmış dizge listesi olmalı"
 
 #: src/core/tags/framenotice.cpp:202
 msgctxt "@default|"
@@ -4102,7 +4102,7 @@ msgstr "Parça/&Toplam Parça Sayısı biçimini kullan"
 #: src/gui/dialogs/configdialogpages.cpp:210
 msgctxt "ConfigDialogPages|"
 msgid "&Genre as text instead of numeric string"
-msgstr "Türü, sayısal dizi yerine metin olarak göster"
+msgstr "Türü, sayısal dizge yerine metin olarak göster"
 
 #: src/gui/dialogs/configdialogpages.cpp:212
 msgctxt "ConfigDialogPages|"
@@ -5814,7 +5814,7 @@ msgstr "Kendiliğinden biçimi uygula"
 #: src/gui/widgets/formatbox.cpp:65
 msgctxt "FormatBox|"
 msgid "String replacement:"
-msgstr "Dizi değiştirmesi:"
+msgstr "Değiştirme dizgesi:"
 
 #: src/gui/widgets/formatbox.cpp:67
 msgctxt "FormatBox|"
@@ -7172,7 +7172,7 @@ msgstr "Parça/Toplam Parça Sayısı biçimini kullan"
 #: src/qml/app/SettingsPage.qml:70
 msgctxt "SettingsPage|"
 msgid "Genre as text instead of numeric string"
-msgstr "Türü, sayısal dizi yerine metin olarak göster"
+msgstr "Türü, sayısal dizge yerine metin olarak göster"
 
 #: src/qml/app/SettingsPage.qml:75
 msgctxt "SettingsPage|"
@@ -7242,12 +7242,12 @@ msgstr "Dil"
 #: src/qml/app/SettingsPage.qml:164 src/qml/app/SettingsPage.qml:265
 msgctxt "SettingsPage|"
 msgid "String replacement"
-msgstr "Dizi değiştirme"
+msgstr "Değiştirme dizgesi"
 
 #: src/qml/app/SettingsPage.qml:168 src/qml/app/SettingsPage.qml:269
 msgctxt "SettingsPage|"
 msgid "String Replacement"
-msgstr "Dizi Değiştirme"
+msgstr "Değiştirme Dizgesi"
 
 #: src/qml/app/SettingsPage.qml:179
 msgctxt "SettingsPage|"
