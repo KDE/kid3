@@ -225,6 +225,7 @@ quint64 AudioPlayer::getCurrentPosition() const
  */
 void AudioPlayer::setCurrentPosition(quint64 position)
 {
+  restoreSource();
   m_mediaPlayer->setPosition(position);
   emit currentPositionChanged(position);
 }
@@ -266,10 +267,14 @@ void AudioPlayer::onStateChanged()
  */
 void AudioPlayer::onMediaStatusChanged(int status)
 {
-  if (status == QMediaPlayer::EndOfMedia &&
-      m_mediaPlaylist->currentIndex() + 1 < m_mediaPlaylist->mediaCount()) {
-    m_mediaPlaylist->next();
-    m_mediaPlayer->play();
+  if (status == QMediaPlayer::EndOfMedia) {
+    if (m_mediaPlaylist->currentIndex() + 1 < m_mediaPlaylist->mediaCount()) {
+      m_mediaPlaylist->next();
+      m_mediaPlayer->play();
+    } else {
+      // Release the file after the last track has been played.
+      QMetaObject::invokeMethod(this, &AudioPlayer::stop, Qt::QueuedConnection);
+    }
   }
 }
 
@@ -384,6 +389,7 @@ void AudioPlayer::playOrPause()
   case QMediaPlayer::PausedState:
   case QMediaPlayer::StoppedState:
   default:
+    restoreSource();
     m_mediaPlayer->play();
     break;
   }
@@ -394,6 +400,7 @@ void AudioPlayer::playOrPause()
  */
 void AudioPlayer::play()
 {
+  restoreSource();
   m_mediaPlayer->play();
 }
 
@@ -411,6 +418,26 @@ void AudioPlayer::pause()
 void AudioPlayer::stop()
 {
   m_mediaPlayer->stop();
+#if QT_VERSION >= 0x060200
+  // QMediaPlayer keeps the file open when stopped, which prevents deleting
+  // the file or its folder. Release it, restoreSource() will set it again.
+  if (!m_mediaPlayer->source().isEmpty()) {
+    m_mediaPlayer->setSource(QUrl());
+  }
+#endif
+}
+
+/**
+ * Set the source of the media player to the current playlist entry if it
+ * has been released by stop().
+ */
+void AudioPlayer::restoreSource()
+{
+#if QT_VERSION >= 0x060200
+  if (m_mediaPlayer->source().isEmpty()) {
+    m_mediaPlayer->setSource(m_mediaPlaylist->currentMedia());
+  }
+#endif
 }
 
 /**

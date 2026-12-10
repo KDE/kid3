@@ -243,6 +243,8 @@ private slots:
 #endif
 
 private:
+  void restoreSource();
+
   Kid3Application* m_app;
   QMediaPlayer* m_mediaPlayer;
 #if QT_VERSION >= 0x060200
