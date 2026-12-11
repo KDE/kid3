@@ -8,7 +8,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: kid3\n"
-"PO-Revision-Date: 2026-11-28 08:57+0100\n"
+"PO-Revision-Date: 2026-12-10 17:00+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
 "Language: ca\n"
@@ -6124,7 +6124,7 @@ msgstr "Empremta digital"
 #: src/plugins/acoustidimport/musicbrainzclient.cpp:357
 msgctxt "MusicBrainzClient|"
 msgid "Metadata Lookup"
-msgstr "Cerca per les metadades"
+msgstr "Cerca de metadades"
 
 #: src/plugins/amazonimport/amazonimporter.cpp:72
 msgctxt "@default|"
