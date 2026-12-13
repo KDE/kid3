@@ -855,10 +855,14 @@ bool TagLibMp4Support::deleteFrames(
 {
   if (auto mp4Tag = dynamic_cast<TagLib::MP4::Tag*>(f.m_tag[tagNr])) {
     const auto& itemMap = mp4Tag->itemMap();
+    TagLib::StringList itemKeys;
+    for (const auto& [key, _] : itemMap) {
+      itemKeys.append(key);
+    }
     if (flt.areAllEnabled()) {
 #if TAGLIB_VERSION >= 0x010b01
-      for (auto it = itemMap.begin(); it != itemMap.end();) {
-        mp4Tag->removeItem((it++)->first);
+      for (const auto& key : itemKeys) {
+        mp4Tag->removeItem(key);
       }
 #else
       mp4Tag->itemListMap().clear();
@@ -866,16 +870,14 @@ bool TagLibMp4Support::deleteFrames(
       f.m_extraFrames[tagNr].clear();
     } else {
 #if TAGLIB_VERSION >= 0x010b01
-      for (auto it = itemMap.begin(); it != itemMap.end();) {
-        TagLib::String name = it->first;
+      for (const auto& key : itemKeys) {
+        TagLib::String name = key;
         stripMp4FreeFormName(name);
         Frame::Type type;
         Mp4ValueType valueType;
         getMp4TypeForName(name, type, valueType);
         if (flt.isEnabled(type, toQString(name))) {
-          mp4Tag->removeItem((it++)->first);
-        } else {
-          ++it;
+          mp4Tag->removeItem(key);
         }
       }
 #else
