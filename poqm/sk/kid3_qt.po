@@ -7180,12 +7180,9 @@ msgid "WAV files with lowercase id3 chunk"
 msgstr "WAV súbory s malým id3 blokom"
 
 #: src/qml/app/SettingsPage.qml:80
-#, fuzzy
-#| msgctxt "ConfigDialogPages|"
-#| msgid "Mar&k standard violations"
 msgctxt "SettingsPage|"
 msgid "Mark standard violations"
-msgstr "Označiť &porušenia štandardu"
+msgstr "Označiť porušenia štandardu"
 
 #: src/qml/app/SettingsPage.qml:85
 msgctxt "SettingsPage|"
