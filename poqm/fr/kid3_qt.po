@@ -9,7 +9,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Kid3 3.8.1\n"
-"PO-Revision-Date: 2026-11-17 19:36+0100\n"
+"PO-Revision-Date: 2026-12-16 18:17+0100\n"
 "Last-Translator: Xavier Besnard <xavier.besnard@kde.org>\n"
 "Language-Team: fr\n"
 "Language: fr\n"
@@ -7186,12 +7186,9 @@ msgid "WAV files with lowercase id3 chunk"
 msgstr "Fichiers WAV avec nom du morceau id3 en minuscules"
 
 #: src/qml/app/SettingsPage.qml:80
-#, fuzzy
-#| msgctxt "ConfigDialogPages|"
-#| msgid "Mar&k standard violations"
 msgctxt "SettingsPage|"
 msgid "Mark standard violations"
-msgstr "Mar&quer des violations de la norme"
+msgstr "Marquer les violations classiques"
 
 #: src/qml/app/SettingsPage.qml:85
 msgctxt "SettingsPage|"
