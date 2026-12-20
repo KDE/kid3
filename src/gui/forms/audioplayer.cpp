@@ -53,6 +53,9 @@ public:
 
   void clear() {
     m_playlist.clear();
+    // Reset the position, so that the next setCurrentIndex() call will
+    // update the source even if the index is the same as before.
+    m_currentPos = -1;
   }
 
   void addMedia(const QUrl& content) {
