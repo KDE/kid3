@@ -98,6 +98,29 @@ public:
    */
   static QString escapeHtml(const QString& plain);
 
+  /**
+   * Strip control characters (0x00..0x1F, 0x7F) from @a text.
+   * @param text plain text
+   * @return text with stripped control characters.
+   */
+  static QString stripControlCharacters(QString text);
+
+  /**
+   * Wrap text in double quotes, escaping backslash and double quotes.
+   * Also strip control characters (0x00..0x1F, 0x7F) from @a text.
+   * @param text to wrap in quotes, e.g. 'ab\c"d'
+   * @return text wrapped in quotes, e.g. '"ab\\c\"d"'.
+   */
+  static QString wrapInQuotes(QString text);
+
+  /**
+   * Wrap XML text in CDATA, stripping control characters except \t, \n, \r
+   * and non-characters (0xFFFE, 0xFFFF).
+   * @param text text to wrap in CDATA, e.g. "ab]]>cd"
+   * @return CDATA wrapped test, e.g. "<![CDATA[ab]]]]><![CDATA[>cd]]>".
+   */
+  static QString wrapInCdata(QString text);
+
 protected:
   /**
    * Replace a format code (one character %c or multiple characters %{chars}).

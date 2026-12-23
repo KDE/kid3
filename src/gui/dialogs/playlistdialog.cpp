@@ -215,8 +215,8 @@ PlaylistDialog::PlaylistDialog(QWidget* parent)
   m_writeInfoComboBox->setEditable(true);
   m_writeInfoComboBox->setEnabled(false);
   m_writeInfoComboBox->addItems({
-    QLatin1String("%{artist} - %{title}"), QLatin1String("%{title}"),
-    QLatin1String("%{track.1}/%{tracks} - %{artist} - %{album} - %{title}")
+    QLatin1String("%-{artist} - %-{title}"), QLatin1String("%-{title}"),
+    QLatin1String("%-{track.1}/%{tracks} - %-{artist} - %-{album} - %-{title}")
   });
   connect(m_writeInfoButton, &QAbstractButton::toggled,
           m_writeInfoComboBox, &QWidget::setEnabled);

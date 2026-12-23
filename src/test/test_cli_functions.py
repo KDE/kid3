@@ -8,6 +8,8 @@ import tempfile
 import platform
 import json
 import datetime
+from pathlib import Path
+from urllib.parse import quote
 from kid3testsupport import kid3_cli_path, kid3_script_dir, call_kid3_cli, create_test_file, ignore_audio_properties, \
     Kid3ConfigFileUsingOnlyTagLib, Kid3ConfigFileUsingOnlyOggFlac, \
     Kid3ConfigFileUsingOnlyMp4v2
@@ -1406,6 +1408,154 @@ class CliFunctionsTestCase(unittest.TestCase):
             self.assertEqual(actual, expected)
             self.assertFalse(os.path.exists(new_dirpath))
             self.assertTrue(os.path.exists(newer_dirpath))
+
+    def test_safe_export(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            path = os.path.join(tmpdir, 'te&st.flac')
+            exppath = Path(path).as_posix()
+            tmpdiruri = (
+                'file://' + quote('/' + '/'.join(Path(tmpdir).parts[1:]))
+                if sys.platform == 'win32' else Path(tmpdir).as_uri()
+            )
+            m3upath = os.path.join(tmpdir, 'export.m3u')
+            plspath = os.path.join(tmpdir, 'export.pls')
+            xmlpath = os.path.join(tmpdir, 'export.xml')
+            tocpath = os.path.join(tmpdir, 'export.toc')
+            create_test_file(path)
+            expected = (
+                'File: FLAC 705 kbps 44100 Hz 1 Channels\n'
+                '  Name: te&st.flac\n'
+                'Tag 2: Vorbis\n'
+                '* Title         A title</title><p>"\'&</p>\n'
+                '* Artist        An artist"\n\t\\\x08\x7f\n'
+                '* Album         An album]]>more"\n\t\x0ctest\n'
+                '* Track Number  1\n2\n')
+            actual = call_kid3_cli(
+                ['-c', 'set title "A title</title><p>\\\"\'&</p>" 2',
+                 '-c', 'set artist "An artist\\\"\n\t\\\b\x7f" 2',
+                 '-c', 'set album "An album]]>more\\\"\n\t\ftest" 2',
+                 '-c', 'set track "1\n2" 2',
+                 '-c', 'get all 2',
+                 path])
+            self.assertEqual(actual, expected)
+            self.assertEqual(call_kid3_cli(
+                ['-c', 'export "%s" "Extended M3U"' % m3upath,
+                 '-c', 'export "%s" "Extended PLS"' % plspath,
+                 '-c', 'export "%s" "Kover XML"' % xmlpath,
+                 '-c', 'export "%s" "CDRDAO TOC"' % tocpath,
+                 tmpdir]), '')
+            with open(m3upath) as exportfh:
+                expected = (
+                    '#EXTM3U\n'
+                    '#EXTINF:0,An artist"\\ - A title</title><p>"\'&</p>\n'
+                    '%s\n' % exppath)
+                actual = exportfh.read()
+                self.assertEqual(actual, expected)
+            with open(plspath) as exportfh:
+                expected = (
+                    '[playlist]\n'
+                    'File12=%s\n'
+                    'Title12=An artist"\\ - A title</title><p>"\'&</p>\n'
+                    'Length12=0\n'
+                    'NumberOfEntries=1\n'
+                    'Version=2\n' % exppath)
+                actual = exportfh.read()
+                self.assertEqual(actual, expected)
+            with open(xmlpath) as exportfh:
+                expected = (
+                    '<kover>\n'
+                    ' <title>\n'
+                    '  <text><![CDATA[An artist"\n\t\\\x7f]]><![CDATA[ ]]></text>\n'
+                    '  <text><![CDATA[An album]]]]><![CDATA[>more"\n\ttest]]></text>\n'
+                    ' </title>\n'
+                    ' <content>\n'
+                    '  <text><![CDATA[1\n2]]><![CDATA[. ]]><![CDATA[A title</title><p>"\'&</p>]]></text>\n'
+                    ' </content>\n'
+                    '</kover>\n')
+                actual = exportfh.read()
+                self.assertEqual(actual, expected)
+            with open(tocpath) as exportfh:
+                expected = (
+                    'CD_DA\n'
+                    'CD_TEXT {\n'
+                    '  LANGUAGE_MAP {\n'
+                    '    0 : EN\n'
+                    '  }\n'
+                    '  LANGUAGE 0 {\n'
+                    '    TITLE "An album]]>more\\"test"\n'
+                    '    PERFORMER "An artist\\"\\\\"\n'
+                    '  }\n'
+                    '}\n'
+                    '\n'
+                    'TRACK AUDIO\n'
+                    'CD_TEXT {\n'
+                    '  LANGUAGE 0 {\n'
+                    '    TITLE "A title</title><p>\\"\'&</p>"\n'
+                    '    PERFORMER "An artist\\"\\\\"\n'
+                    '  }\n'
+                    '}'
+                    '\n'
+                    'FILE "te&st.flac" 0\n'
+                    '\n')
+                actual = exportfh.read()
+                self.assertEqual(actual, expected)
+            os.remove(m3upath)
+            os.remove(plspath)
+            os.remove(xmlpath)
+            os.remove(tocpath)
+
+            basepath = os.path.join(tmpdir, os.path.basename(tmpdir) + '.')
+            m3upath = basepath + 'm3u'
+            plspath = basepath + 'pls'
+            xspfpath = basepath + 'xspf'
+            expected = 'true\nPF_M3U\nPF_PLS\nPF_XSPF\n'
+            actual = call_kid3_cli(
+                ['-c', 'config Playlist.writeInfo true',
+                 '-c', 'config Playlist.format PF_M3U',
+                 '-c', 'playlist',
+                 '-c', 'config Playlist.format PF_PLS',
+                 '-c', 'playlist',
+                 '-c', 'config Playlist.format PF_XSPF',
+                 '-c', 'playlist',
+                 tmpdir])
+            self.assertEqual(actual, expected)
+            with open(m3upath) as exportfh:
+                expected = (
+                    '#EXTM3U\n'
+                    '#EXTINF:0,An artist"\\ - A title</title><p>"\'&</p>\n'
+                    'te&st.flac\n')
+                actual = exportfh.read()
+                self.assertEqual(actual, expected)
+            with open(plspath) as exportfh:
+                expected = (
+                    '[playlist]\n'
+                    'NumberOfEntries=1\n'
+                    'File1=te&st.flac\n'
+                    'Title1=An artist"\\ - A title</title><p>"\'&</p>\n'
+                    'Length1=0\n'
+                    'Version=2\n')
+                actual = exportfh.read()
+                self.assertEqual(actual, expected)
+            with open(xspfpath) as exportfh:
+                expected = (
+                    '<?xml version="1.0" encoding="UTF-8"?>\n'
+                   f'<playlist version="1" xmlns="http://xspf.org/ns/0/" xml:base="{tmpdiruri}/">\n'
+                    '  <trackList>\n'
+                    '    <track>\n'
+                    '      <location>te%26st.flac</location>\n'
+                    '      <title>A title&lt;/title&gt;&lt;p&gt;&quot;&apos;&amp;&lt;/p&gt;</title>\n'
+                    '      <creator>An artist&quot;\n\t\\\x7f</creator>\n'
+                    '      <album>An album]]&gt;more&quot;\n\ttest</album>\n'
+                    '      <trackNum>1\n2</trackNum>\n'
+                    '      <duration>0000</duration>\n'
+                    '    </track>\n'
+                    '  </trackList>\n'
+                    '</playlist>\n')
+                actual = exportfh.read()
+                self.assertEqual(actual, expected)
+            os.remove(m3upath)
+            os.remove(plspath)
+            os.remove(xspfpath)
 
     def test_ape_picture_and_custom_frame(self):
         with tempfile.TemporaryDirectory() as tmpdir:

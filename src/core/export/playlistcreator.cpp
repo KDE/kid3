@@ -185,7 +185,7 @@ bool PlaylistCreator::write(const QList<Entry>& entries)
           QUrl url(m_playlistDirName);
           url.setScheme(QLatin1String("file"));
           line += QString(QLatin1String(" xml:base=\"%1\""))
-              .arg(QString::fromLatin1(url.toEncoded().constData()));
+              .arg(QString::fromLatin1(url.toEncoded().replace("&", "%26").constData()));
         }
         line += QLatin1String(">\n");
         stream << line;
@@ -198,7 +198,7 @@ bool PlaylistCreator::write(const QList<Entry>& entries)
             url.setScheme(QLatin1String("file"));
           }
           stream << QString(QLatin1String("      <location>%1</location>\n"))
-                    .arg(QString::fromLatin1(url.toEncoded().constData()));
+                    .arg(QString::fromLatin1(url.toEncoded().replace("&", "%26").constData()));
           if (m_cfg.writeInfo()) {
             // the info is already formatted in the case of XSPF
             stream << it->info;
@@ -305,7 +305,7 @@ bool PlaylistCreator::read(
               path = url.toLocalFile();
               if (path.isEmpty()) {
                 // For relative paths, QUrl::toLocalFile() returns "".
-                path = url.toString();
+                path = QUrl::fromPercentEncoding(url.toEncoded());
               }
             }
           }
@@ -373,10 +373,10 @@ void PlaylistCreator::Item::getInfo(QString& info, unsigned long& duration)
     info = formatString(m_ctr.m_cfg.infoFormat());
   } else {
     info = formatString(QLatin1String(
-      "      <title>%{title}</title>\n"
-      "      <creator>%{artist}</creator>\n"
-      "      <album>%{album}</album>\n"
-      "      <trackNum>%{track.1}</trackNum>\n"
+      "      <title>%h{title}</title>\n"
+      "      <creator>%h{artist}</creator>\n"
+      "      <album>%h{album}</album>\n"
+      "      <trackNum>%h{track.1}</trackNum>\n"
       "      <duration>%{seconds}000</duration>\n"));
   }
   TaggedFile::DetailInfo detailInfo;

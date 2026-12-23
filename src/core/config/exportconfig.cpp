@@ -93,14 +93,14 @@ ExportConfig::ExportConfig()
   m_exportFormatNames.append(QLatin1String("Extended M3U"));
   m_exportFormatHeaders.append(QLatin1String("#EXTM3U"));
   m_exportFormatTracks.append(
-        QLatin1String("#EXTINF:%{seconds},%{artist} - %{title}\\n%{filepath}"));
+        QLatin1String("#EXTINF:%{seconds},%-{artist} - %-{title}\\n%{filepath}"));
   m_exportFormatTrailers.append(QLatin1String(""));
 
   m_exportFormatNames.append(QLatin1String("Extended PLS"));
   m_exportFormatHeaders.append(QLatin1String("[playlist]"));
   m_exportFormatTracks.append(QLatin1String(
-    "File%{tracknumber}=%{filepath}\\nTitle%{tracknumber}=%{artist} - %{title}"
-    "\\nLength%{tracknumber}=%{seconds}"));
+    "File%-{tracknumber}=%{filepath}\\nTitle%-{tracknumber}=%-{artist} - %-{title}"
+    "\\nLength%-{tracknumber}=%{seconds}"));
   m_exportFormatTrailers.append(QLatin1String("NumberOfEntries=%{tracks}\\nVersion=2"));
 
   m_exportFormatNames.append(QLatin1String("HTML"));
@@ -113,10 +113,10 @@ ExportConfig::ExportConfig()
 
   m_exportFormatNames.append(QLatin1String("Kover XML"));
   m_exportFormatHeaders.append(QLatin1String(
-    R"(<kover>\n <title>\n  <text><![CDATA[%{artist} ]]></text>\n  )"
-    R"(<text><![CDATA[%{album}]]></text>\n </title>\n <content>)"));
+    R"(<kover>\n <title>\n  <text>%[{artist}<![CDATA[ ]]></text>\n  )"
+    R"(<text>%[{album}</text>\n </title>\n <content>)"));
   m_exportFormatTracks.append(
-        QLatin1String("  <text><![CDATA[%{track}. %{title}]]></text>"));
+        QLatin1String("  <text>%[{track}<![CDATA[. ]]>%[{title}</text>"));
   m_exportFormatTrailers.append(QLatin1String(" </content>\\n</kover>"));
 
   m_exportFormatNames.append(QLatin1String("Technical Details"));
@@ -129,10 +129,10 @@ ExportConfig::ExportConfig()
   m_exportFormatNames.append(QLatin1String("CDRDAO TOC"));
   m_exportFormatHeaders.append(QLatin1String(
     R"(CD_DA\nCD_TEXT {\n  LANGUAGE_MAP {\n    0 : EN\n  }\n  LANGUAGE 0 {\n)"
-    R"(    TITLE "%{album}"\n    PERFORMER "%{artist}"\n  }\n}\n)"));
+    R"(    TITLE %"{album}\n    PERFORMER %"{artist}\n  }\n}\n)"));
   m_exportFormatTracks.append(QLatin1String(
-    R"(TRACK AUDIO\nCD_TEXT {\n  LANGUAGE 0 {\n    TITLE "%{title}"\n)"
-    R"(    PERFORMER "%{artist}"\n  }\n}\nFILE "%{file}" 0\n)"));
+    R"(TRACK AUDIO\nCD_TEXT {\n  LANGUAGE 0 {\n    TITLE %"{title}\n)"
+    R"(    PERFORMER %"{artist}\n  }\n}\nFILE %"{file} 0\n)"));
   m_exportFormatTrailers.append(QLatin1String(""));
 
   m_exportFormatNames.append(QLatin1String("Custom Format"));
@@ -236,6 +236,58 @@ void ExportConfig::readFromConfig(ISettings* config)
         QLatin1String("   <dt><a href=\"%{url}\">%{track}. %{title}</a></dt>")) {
       m_exportFormatTracks[htmlIdx] =
           QLatin1String("   <dt><a href=\"%{url}\">%h{track}. %h{title}</a></dt>");
+    }
+  }
+
+  // Escape metadata values in export formats.
+  if (int idx = m_exportFormatNames.indexOf(QLatin1String("Extended M3U"));
+      idx != -1) {
+    if (m_exportFormatTracks.at(idx) ==
+        QLatin1String("#EXTINF:%{seconds},%{artist} - %{title}\\n%{filepath}")) {
+      m_exportFormatTracks[idx] =
+        QLatin1String("#EXTINF:%{seconds},%-{artist} - %-{title}\\n%{filepath}");
+    }
+  }
+  if (int idx = m_exportFormatNames.indexOf(QLatin1String("Extended PLS"));
+      idx != -1) {
+    if (m_exportFormatTracks.at(idx) ==
+        QLatin1String("File%{tracknumber}=%{filepath}\\nTitle%{tracknumber}=%{artist} - %{title}"
+                      "\\nLength%{tracknumber}=%{seconds}")) {
+      m_exportFormatTracks[idx] =
+        QLatin1String("File%-{tracknumber}=%{filepath}\\nTitle%-{tracknumber}=%-{artist} - %-{title}"
+                      "\\nLength%-{tracknumber}=%{seconds}");
+    }
+  }
+  if (int idx = m_exportFormatNames.indexOf(QLatin1String("Kover XML"));
+      idx != -1) {
+    if (m_exportFormatHeaders.at(idx) ==
+        QLatin1String(R"(<kover>\n <title>\n  <text><![CDATA[%{artist} ]]></text>\n  )"
+                      R"(<text><![CDATA[%{album}]]></text>\n </title>\n <content>)")) {
+      m_exportFormatHeaders[idx] =
+        QLatin1String(R"(<kover>\n <title>\n  <text>%[{artist}<![CDATA[ ]]></text>\n  )"
+                      R"(<text>%[{album}</text>\n </title>\n <content>)");
+    }
+    if (m_exportFormatTracks.at(idx) ==
+        QLatin1String("  <text><![CDATA[%{track}. %{title}]]></text>")) {
+      m_exportFormatTracks[idx] =
+        QLatin1String("  <text>%[{track}<![CDATA[. ]]>%[{title}</text>");
+    }
+  }
+  if (int idx = m_exportFormatNames.indexOf(QLatin1String("CDRDAO TOC"));
+      idx != -1) {
+    if (m_exportFormatHeaders.at(idx) ==
+        QLatin1String(R"(CD_DA\nCD_TEXT {\n  LANGUAGE_MAP {\n    0 : EN\n  }\n  LANGUAGE 0 {\n)"
+                      R"(    TITLE "%{album}"\n    PERFORMER "%{artist}"\n  }\n}\n)")) {
+      m_exportFormatHeaders[idx] =
+        QLatin1String(R"(CD_DA\nCD_TEXT {\n  LANGUAGE_MAP {\n    0 : EN\n  }\n  LANGUAGE 0 {\n)"
+                      R"(    TITLE %"{album}\n    PERFORMER %"{artist}\n  }\n}\n)");
+    }
+    if (m_exportFormatTracks.at(idx) ==
+        QLatin1String(R"(TRACK AUDIO\nCD_TEXT {\n  LANGUAGE 0 {\n    TITLE "%{title}"\n)"
+                      R"(    PERFORMER "%{artist}"\n  }\n}\nFILE "%{file}" 0\n)")) {
+      m_exportFormatTracks[idx] =
+        QLatin1String(R"(TRACK AUDIO\nCD_TEXT {\n  LANGUAGE 0 {\n    TITLE %"{title}\n)"
+                      R"(    PERFORMER %"{artist}\n  }\n}\nFILE %"{file} 0\n)");
     }
   }
 }

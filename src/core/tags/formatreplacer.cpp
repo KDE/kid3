@@ -26,6 +26,7 @@
 
 #include "formatreplacer.h"
 #include <QUrl>
+#include <QRegularExpression>
 #include "saferename.h"
 
 /**
@@ -100,14 +101,28 @@ void FormatReplacer::replacePercentCodes(unsigned flags)
       QString prefix, postfix;
       bool urlEncode = false;
       bool htmlEscape = false;
+      bool stripCtrl = false;
+      bool wrapQuotes = false;
+      bool wrapCdata = false;
       QString repl;
       if ((flags & FSF_SupportUrlEncode) && m_str[codePos] == QLatin1Char('u')) {
         ++codePos;
         urlEncode = true;
       }
-      if ((flags & FSF_SupportHtmlEscape) && m_str[codePos] == QLatin1Char('h')) {
-        ++codePos;
-        htmlEscape = true;
+      if (flags & FSF_SupportHtmlEscape) {
+        if (m_str[codePos] == QLatin1Char('h')) {
+          ++codePos;
+          htmlEscape = true;
+        } else if (m_str[codePos] == QLatin1Char('-')) {
+          ++codePos;
+          stripCtrl = true;
+        } else if (m_str[codePos] == QLatin1Char('"')) {
+          ++codePos;
+          wrapQuotes = true;
+        } else if (m_str[codePos] == QLatin1Char('[')) {
+          ++codePos;
+          wrapCdata = true;
+        }
       }
       if (m_str[codePos] == QLatin1Char('{')) {
         if (int closingBracePos = m_str.indexOf(QLatin1Char('}'), codePos + 1);
@@ -149,11 +164,20 @@ void FormatReplacer::replacePercentCodes(unsigned flags)
           Utils::replaceIllegalFileNameCharacters(repl, QLatin1String("-"),
                                                   illegalChars);
         }
+        if (stripCtrl) {
+          repl = stripControlCharacters(repl);
+        }
         if (urlEncode) {
           repl = QString::fromLatin1(QUrl::toPercentEncoding(repl));
         }
         if (htmlEscape) {
           repl = escapeHtml(repl);
+        }
+        if (wrapQuotes) {
+          repl = wrapInQuotes(repl);
+        }
+        if (wrapCdata) {
+          repl = wrapInCdata(repl);
         }
         if (!repl.isEmpty()) {
           if (!prefix.isEmpty()) {
@@ -197,10 +221,63 @@ QString FormatReplacer::escapeHtml(const QString& plain)
       rich += QLatin1String("&quot;");
     else if (ch == '\'')
       rich += QLatin1String("&apos;");
+    else if (plain.at(i).isHighSurrogate() && i + 1 < plain.length() &&
+             plain.at(i + 1).isLowSurrogate()) {
+      rich += QString(QLatin1String("&#%1;"))
+          .arg(QChar::surrogateToUcs4(plain.at(i), plain.at(i + 1)));
+      ++i;
+    } else if (plain.at(i).isSurrogate() || ch == 0xFFFE || ch == 0xFFFF ||
+               (ch < 0x20 && ch != 0x09 && ch != 0x0A && ch != 0x0D))
+      continue; // not allowed in XML
     else if (ch >= 128)
       rich += QString(QLatin1String("&#%1;")).arg(ch);
     else
       rich += plain.at(i);
   }
   return rich;
+}
+
+/**
+ * Strip control characters (0x00..0x1F, 0x7F) from @a text.
+ * @param text plain text
+ * @return text with stripped control characters.
+ */
+QString FormatReplacer::stripControlCharacters(QString text)
+{
+  return text.remove(QRegularExpression(QLatin1String(R"([\x00-\x1F\x7F])")));
+}
+
+/**
+ * Wrap text in double quotes, escaping backslash and double quotes.
+ * Also strip control characters (0x00..0x1F, 0x7F) from @a text.
+ * @param text to wrap in quotes, e.g. 'ab\c"d'
+ * @return text wrapped in quotes, e.g. '"ab\\c\"d"'.
+ */
+QString FormatReplacer::wrapInQuotes(QString text)
+{
+  return  QLatin1Char('"') +
+    text.remove(QRegularExpression(QLatin1String(R"([\x00-\x1F\x7F])")))
+        .replace(QLatin1String("\\"), QLatin1String("\\\\"))
+        .replace(QLatin1String("\""), QLatin1String("\\\"")) +
+    QLatin1Char('"');
+}
+
+/**
+ * Wrap XML text in CDATA, stripping control characters except \t, \n, \r
+ * and non-characters (0xFFFE, 0xFFFF).
+ * @param text text to wrap in CDATA, e.g. "ab]]>cd"
+ * @return CDATA wrapped test, e.g. "<![CDATA[ab]]]]><![CDATA[>cd]]>".
+ */
+QString FormatReplacer::wrapInCdata(QString text)
+{
+  for (int i = text.size() - 1; i >= 0; --i) {
+    if (const ushort ch = text.at(i).unicode();
+        (ch < 0x20 && ch != 0x09 && ch != 0x0A && ch != 0x0D) ||
+        ch == 0xFFFE || ch == 0xFFFF) {
+      text.remove(i, 1);
+    }
+  }
+  return QStringLiteral("<![CDATA[") +
+    text.replace(QStringLiteral("]]>"), QStringLiteral("]]]]><![CDATA[>")) +
+    QStringLiteral("]]>");
 }

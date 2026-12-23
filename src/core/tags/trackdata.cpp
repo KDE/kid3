@@ -291,6 +291,22 @@ QString TrackDataFormatReplacer::getToolTip(bool onlyRows)
   const char* const escapeForHtmlStr =
       QT_TRANSLATE_NOOP("@default", "Escape for HTML");
   str += QCoreApplication::translate("@default", escapeForHtmlStr);
+
+  str += QLatin1String("<tr><td>%-a...</td><td>%-{artist}...</td><td>");
+  const char* const stripCtrlStr =
+      QT_TRANSLATE_NOOP("@default", "Strip control characters");
+  str += QCoreApplication::translate("@default", stripCtrlStr);
+
+  str += QLatin1String("<tr><td>%\"a...</td><td>%\"{artist}...</td><td>");
+  const char* const wrapQuotesStr =
+      QT_TRANSLATE_NOOP("@default", "Wrap escaped in double quotes");
+  str += QCoreApplication::translate("@default", wrapQuotesStr);
+
+  str += QLatin1String("<tr><td>%[a...</td><td>%[{artist}...</td><td>");
+  const char* const wrapCdataStr =
+      QT_TRANSLATE_NOOP("@default", "Wrap escaped in CDATA");
+  str += QCoreApplication::translate("@default", wrapCdataStr);
+
   str += QLatin1String("</td></tr>\n");
 
   if (!onlyRows) str += QLatin1String("</table>\n");
