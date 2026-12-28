@@ -1,3 +1,9 @@
+kid3 (3.10.3-0) unstable; urgency=low
+
+  * New upstream release.
+
+ -- Urs Fleisch <ufleisch@users.sourceforge.net>  Sun, 24 Jan 2027 17:01:45 +0100
+
 kid3 (3.10.2-0) unstable; urgency=low
 
   * New upstream release.

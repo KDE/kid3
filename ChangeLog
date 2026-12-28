@@ -1,3 +1,23 @@
+Sun Jan 24 17:01:45 CET 2027  Urs Fleisch  <ufleisch@users.sourceforge.net>
+
+	* Release 3.10.3
+
+	* Improved:
+	  + Native system file dialogs are also used by default on Linux and can be
+	    configured in the KDE variant's file settings tab. This allows Flatpak
+	    users to access files and folders outside ~/Downloads and ~/Music.
+	  + Support native AIFF tags, RIFF DISP chunks and more ID3v1 text encodings
+	    with TagLib 2.3.3.
+	  + Improve accessibility, especially with VoiceOver on macOS.
+
+	* Fixed:
+	  + Correctly reset the playlist of the audio player when a new folder
+	    is loaded, and release file handles when the stop button is clicked.
+	  + Escape metadata values in exported files.
+	  + Fix crash by invalid iterator when deleting MP4 items.
+	  + macOS: Fix duplicate or missing file list entries when using the
+	    Finder's "Open with" action with file names having non-ASCII characters.
+
 Thu Oct  8 16:34:42 CEST 2026  Urs Fleisch  <ufleisch@users.sourceforge.net>
 
 	* Release 3.10.2

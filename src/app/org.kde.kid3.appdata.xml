@@ -360,6 +360,23 @@
   <update_contact>ufleisch@users.sourceforge.net</update_contact>
   <translation type="qt">kid3/translations/kid3</translation>
   <releases>
+    <release version="3.10.3" date="2027-01-24">
+      <description>
+        <p>Improved</p>
+        <ul>
+          <li>Native system file dialogs are also used by default on Linux and can be configured in the KDE variant's file settings tab. This allows Flatpak users to access files and folders outside ~/Downloads and ~/Music.</li>
+          <li>Support native AIFF tags, RIFF DISP chunks and more ID3v1 text encodings with TagLib 2.3.3.</li>
+          <li>Improve accessibility, especially with VoiceOver on macOS.</li>
+        </ul>
+        <p>Fixed</p>
+        <ul>
+          <li>Correctly reset the playlist of the audio player when a new folder is loaded, and release file handles when the stop button is clicked.</li>
+          <li>Escape metadata values in exported files.</li>
+          <li>Fix crash by invalid iterator when deleting MP4 items.</li>
+          <li>macOS: Fix duplicate or missing file list entries when using the Finder's "Open with" action with file names having non-ASCII characters.</li>
+        </ul>
+      </description>
+    </release>
     <release version="3.10.2" date="2026-10-08">
       <description>
         <p>Fixed</p>
