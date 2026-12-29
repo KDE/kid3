@@ -363,12 +363,66 @@
     <release version="3.10.3" date="2027-01-24">
       <description>
         <p>Improved</p>
+        <p xml:lang="ar">مُحسّن</p>
+        <p xml:lang="ca">Millorat</p>
+        <p xml:lang="ca-valencia">Millorat</p>
+        <p xml:lang="cs">Vylepšeno</p>
+        <p xml:lang="de">Verbessert</p>
+        <p xml:lang="es">Mejoras</p>
+        <p xml:lang="fi">Parannuksia</p>
+        <p xml:lang="fr">Amélioré</p>
+        <p xml:lang="is">Endurbætt</p>
+        <p xml:lang="it">Migliorati</p>
+        <p xml:lang="ka">გაუმჯობესდა</p>
+        <p xml:lang="lv">Uzlabots</p>
+        <p xml:lang="nl">Verbeterd</p>
+        <p xml:lang="nn">Forbetra</p>
+        <p xml:lang="pt-BR">Melhorias</p>
+        <p xml:lang="ru">Улучшения</p>
+        <p xml:lang="sk">Vylepšené</p>
+        <p xml:lang="sl">Izboljšano</p>
+        <p xml:lang="sr">Побољшано</p>
+        <p xml:lang="sr-Latn">Poboljšano</p>
+        <p xml:lang="sr-ijekavian">Побољшано</p>
+        <p xml:lang="sr-ijekavianlatin">Poboljšano</p>
+        <p xml:lang="sv">Förbättringar</p>
+        <p xml:lang="tr">İyileştirildi</p>
+        <p xml:lang="uk">Удосконалення</p>
+        <p xml:lang="zh-TW">改善</p>
         <ul>
           <li>Native system file dialogs are also used by default on Linux and can be configured in the KDE variant's file settings tab. This allows Flatpak users to access files and folders outside ~/Downloads and ~/Music.</li>
           <li>Support native AIFF tags, RIFF DISP chunks and more ID3v1 text encodings with TagLib 2.3.3.</li>
           <li>Improve accessibility, especially with VoiceOver on macOS.</li>
         </ul>
         <p>Fixed</p>
+        <p xml:lang="ar">أُصلح</p>
+        <p xml:lang="ca">Corregit</p>
+        <p xml:lang="ca-valencia">Corregit</p>
+        <p xml:lang="cs">Opraveno</p>
+        <p xml:lang="de">Behoben</p>
+        <p xml:lang="es">Correcciones</p>
+        <p xml:lang="fi">Korjattu</p>
+        <p xml:lang="fr">Corrigé</p>
+        <p xml:lang="is">Lagfært</p>
+        <p xml:lang="it">Corretti</p>
+        <p xml:lang="ka">გასწორდა</p>
+        <p xml:lang="ko">수정됨</p>
+        <p xml:lang="lv">Salabots</p>
+        <p xml:lang="nl">Vast</p>
+        <p xml:lang="nn">Fiksa</p>
+        <p xml:lang="pt-BR">Corrigido</p>
+        <p xml:lang="ru">Исправления:</p>
+        <p xml:lang="sk">Opravené</p>
+        <p xml:lang="sl">Popravljeno</p>
+        <p xml:lang="sr">Поправљено</p>
+        <p xml:lang="sr-Latn">Popravljeno</p>
+        <p xml:lang="sr-ijekavian">Поправљено</p>
+        <p xml:lang="sr-ijekavianlatin">Popravljeno</p>
+        <p xml:lang="sv">Rättningar</p>
+        <p xml:lang="tr">Onarıldı</p>
+        <p xml:lang="ug">مۇقىم</p>
+        <p xml:lang="uk">Виправлено</p>
+        <p xml:lang="zh-TW">修正</p>
         <ul>
           <li>Correctly reset the playlist of the audio player when a new folder is loaded, and release file handles when the stop button is clicked.</li>
           <li>Escape metadata values in exported files.</li>
