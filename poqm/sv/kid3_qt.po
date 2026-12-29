@@ -3868,6 +3868,21 @@ msgctxt "@default|"
 msgid "Escape for HTML"
 msgstr "Undanta för HTML"
 
+#: src/core/tags/trackdata.cpp:297
+msgctxt "@default|"
+msgid "Strip control characters"
+msgstr ""
+
+#: src/core/tags/trackdata.cpp:302
+msgctxt "@default|"
+msgid "Wrap escaped in double quotes"
+msgstr ""
+
+#: src/core/tags/trackdata.cpp:307
+msgctxt "@default|"
+msgid "Wrap escaped in CDATA"
+msgstr ""
+
 #: src/gui/dialogs/batchimportdialog.cpp:169
 msgctxt "BatchImportDialog|"
 msgid "Automatic Import"
