@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: Kid3 3.8.1\n"
 "Report-Msgid-Bugs-To: http://sourceforge.net/p/kid3/bugs/\n"
 "POT-Creation-Date: 2019-12-14 08:42+0100\n"
-"PO-Revision-Date: 2026-12-20 13:27+0300\n"
+"PO-Revision-Date: 2026-12-30 00:55+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -40,7 +40,7 @@ msgstr "Komut adı"
 #: src/app/cli/clicommand.cpp:401
 msgctxt "TimeoutCommand|"
 msgid "Overwrite timeout"
-msgstr "Üzerine yazım zaman aşımı"
+msgstr "Zaman aşımını geçersiz kıl"
 
 #: src/app/cli/clicommand.cpp:402
 msgctxt "TimeoutCommand|"
@@ -174,7 +174,7 @@ msgstr "Hata"
 #: src/app/cli/clicommand.cpp:721
 msgctxt "BatchImportCommand|"
 msgid "Automatic import"
-msgstr "Otomatik içe aktar"
+msgstr "Otomatik İçe Aktar"
 
 #: src/app/cli/clicommand.cpp:722
 msgctxt "BatchImportCommand|"
@@ -236,7 +236,7 @@ msgstr "Hata"
 #: src/app/cli/clicommand.cpp:903
 msgctxt "FilenameFormatCommand|"
 msgid "Apply filename format"
-msgstr "Dosya Adı Yapısını Uygula"
+msgstr "Dosya Adı Biçimini Uygula"
 
 #: src/app/cli/clicommand.cpp:914
 msgctxt "TagFormatCommand|"
@@ -246,7 +246,7 @@ msgstr "Künye Biçimini Uygula"
 #: src/app/cli/clicommand.cpp:926
 msgctxt "TextEncodingCommand|"
 msgid "Apply text encoding"
-msgstr "Karakter Kodlaması Uygula"
+msgstr "Metin Kodlamasını Uygula"
 
 #: src/app/cli/clicommand.cpp:937
 msgctxt "RenameDirectoryCommand|"
@@ -287,12 +287,12 @@ msgstr "Kullanılabilir"
 #: src/app/cli/clicommand.cpp:1145
 msgctxt "ToId3v24Command|"
 msgid "Convert ID3v2.3 to ID3v2.4"
-msgstr "ID3v2.3 dönüştürmek için ID3v2.4"
+msgstr "ID3v2.3’ü ID3v2.4’e Dönüştür"
 
 #: src/app/cli/clicommand.cpp:1156
 msgctxt "ToId3v23Command|"
 msgid "Convert ID3v2.4 to ID3v2.3"
-msgstr "ID3v2.4 dönüştürmek için ID3v2.3"
+msgstr "ID3v2.4’ü ID3v2.3’e Dönüştür"
 
 #: src/app/cli/clicommand.cpp:1167
 msgctxt "TagToFilenameCommand|"
@@ -307,7 +307,7 @@ msgstr "Dosya adından künye"
 #: src/app/cli/clicommand.cpp:1227
 msgctxt "TagToOtherTagCommand|"
 msgid "Tag to other tag"
-msgstr "Künye başka künyeye"
+msgstr "Künyeden Başka Künyeye"
 
 #: src/app/cli/clicommand.cpp:1244
 msgctxt "CopyCommand|"
@@ -332,7 +332,7 @@ msgstr "Kid3’ü Yapılandır"
 #: src/app/cli/clicommand.cpp:1284
 msgctxt "ConfigCommand|"
 msgid "Group.Option Value"
-msgstr "Grup.Seçenek değeri"
+msgstr "Grup.Seçenek Değer"
 
 #: src/app/cli/clicommand.cpp:1304 src/app/cli/clicommand.cpp:1310
 #, qt-format
@@ -344,7 +344,7 @@ msgstr "%1 yok"
 #, qt-format
 msgctxt "ConfigCommand|"
 msgid "Invalid value %1"
-msgstr "Değer hatalı %1"
+msgstr "Geçersiz değer: %1"
 
 #: src/app/cli/clicommand.cpp:1411
 msgctxt "ExecuteCommand|"
@@ -395,7 +395,7 @@ msgstr "Künye numaraları"
 #: src/app/cli/kid3cli.cpp:305
 msgctxt "Kid3Cli|"
 msgid "Frame name"
-msgstr "Dosya adından"
+msgstr "Çerçeve adı"
 
 #: src/app/cli/kid3cli.cpp:308
 msgctxt "Kid3Cli|"
@@ -410,7 +410,7 @@ msgstr "Biçim"
 #: src/app/cli/kid3cli.cpp:310
 msgctxt "Kid3Cli|"
 msgid "Command specific"
-msgstr "Komut"
+msgstr "Komuta özgü"
 
 #: src/app/cli/kid3cli.cpp:311
 msgctxt "Kid3Cli|"
@@ -484,7 +484,7 @@ msgstr "Klasör Okunuyor"
 #: src/app/cli/textcliformatter.cpp:307
 msgctxt "TextCliFormatter|"
 msgid "Started"
-msgstr "Başlamış"
+msgstr "Başlatıldı"
 
 #: src/app/cli/textcliformatter.cpp:309
 msgctxt "TextCliFormatter|"
@@ -579,7 +579,7 @@ msgstr "Değiştirilen dosyaları kaydeder"
 #: src/app/kde/kdemainwindow.cpp:121
 msgctxt "KdeMainWindow|"
 msgid "Quits the application"
-msgstr "Programdan çıkar"
+msgstr "Uygulamadan çıkar"
 
 #: src/app/kde/kdemainwindow.cpp:129
 msgctxt "KdeMainWindow|"
@@ -609,7 +609,7 @@ msgstr "Kısayolları yapılandır"
 #: src/app/kde/kdemainwindow.cpp:172
 msgctxt "KdeMainWindow|"
 msgid "Configure Toolbars"
-msgstr "Araç Çubuğunu Yapılandır"
+msgstr "Araç Çubuklarını Yapılandır"
 
 #: src/app/kde/kdemainwindow.cpp:180
 msgctxt "KdeMainWindow|"
@@ -619,7 +619,7 @@ msgstr "Durum çubuğunu açar/kapatır"
 #: src/app/kde/kdemainwindow.cpp:188
 msgctxt "KdeMainWindow|"
 msgid "Preferences dialog"
-msgstr "Özellikler Penceresi"
+msgstr "Tercihler iletişim kutusu"
 
 #: src/app/kde/kdemainwindow.cpp:191
 msgctxt "KdeMainWindow|"
@@ -644,7 +644,7 @@ msgstr "Klasörü yeniden yükle"
 #: src/app/kde/kdemainwindow.cpp:211
 msgctxt "KdeMainWindow|"
 msgid "Unload"
-msgstr "Kaldır"
+msgstr "Boşalt"
 
 #: src/app/kde/kdemainwindow.cpp:216
 msgctxt "KdeMainWindow|"
@@ -686,7 +686,7 @@ msgstr "Oto&matik İçe Aktar…"
 #: src/app/kde/kdemainwindow.cpp:261
 msgctxt "KdeMainWindow|"
 msgid "Automatic import"
-msgstr "Otomatik içe aktar"
+msgstr "Otomatik İçe Aktar"
 
 #: src/app/kde/kdemainwindow.cpp:265
 msgctxt "KdeMainWindow|"
@@ -696,7 +696,7 @@ msgstr "&Kapak Görsellerine Göz At…"
 #: src/app/kde/kdemainwindow.cpp:266
 msgctxt "KdeMainWindow|"
 msgid "Browse album cover artwork"
-msgstr "Kapak görseli ağına göz at"
+msgstr "Albüm kapağı görsellerine göz at"
 
 #: src/app/kde/kdemainwindow.cpp:270
 msgctxt "KdeMainWindow|"
@@ -721,32 +721,32 @@ msgstr "M3U Çalma Listesi Dosyası Oluştur"
 #: src/app/kde/kdemainwindow.cpp:279
 msgctxt "KdeMainWindow|"
 msgid "Apply &Filename Format"
-msgstr "&Dosya Adı Biçimi Uygula"
+msgstr "&Dosya Adı Biçimini Uygula"
 
 #: src/app/kde/kdemainwindow.cpp:280
 msgctxt "KdeMainWindow|"
 msgid "Apply Filename Format"
-msgstr "Dosya Adı Biçimi Uygula"
+msgstr "Dosya Adı Biçimini Uygula"
 
 #: src/app/kde/kdemainwindow.cpp:283
 msgctxt "KdeMainWindow|"
 msgid "Apply &Tag Format"
-msgstr "Kü&nye Biçimi Uygula"
+msgstr "Kü&nye Biçimini Uygula"
 
 #: src/app/kde/kdemainwindow.cpp:284
 msgctxt "KdeMainWindow|"
 msgid "Apply Tag Format"
-msgstr "Künye Biçimi Uygula"
+msgstr "Künye Biçimini Uygula"
 
 #: src/app/kde/kdemainwindow.cpp:287
 msgctxt "KdeMainWindow|"
 msgid "Apply Text &Encoding"
-msgstr "Karakt&er Kodlaması Uygula"
+msgstr "M&etin Kodlamasını Uygula"
 
 #: src/app/kde/kdemainwindow.cpp:288
 msgctxt "KdeMainWindow|"
 msgid "Apply Text Encoding"
-msgstr "Karakter Kodlaması Uygula"
+msgstr "Metin Kodlamasını Uygula"
 
 #: src/app/kde/kdemainwindow.cpp:291
 msgctxt "KdeMainWindow|"
@@ -761,12 +761,12 @@ msgstr "Klasörü Yeniden Adlandır"
 #: src/app/kde/kdemainwindow.cpp:295
 msgctxt "KdeMainWindow|"
 msgid "&Number Tracks..."
-msgstr "&Parça Numaraları…"
+msgstr "&Parçaları Numaralandır…"
 
 #: src/app/kde/kdemainwindow.cpp:296
 msgctxt "KdeMainWindow|"
 msgid "Number Tracks"
-msgstr "Parça Numaraları"
+msgstr "Parçaları Numaralandır"
 
 #: src/app/kde/kdemainwindow.cpp:299
 msgctxt "KdeMainWindow|"
@@ -786,7 +786,7 @@ msgstr "ID3v2.3’ü ID3v2.&4’e Dönüştür"
 #: src/app/kde/kdemainwindow.cpp:306
 msgctxt "KdeMainWindow|"
 msgid "Convert ID3v2.3 to ID3v2.4"
-msgstr "ID3v2.3’ü ID3v2.&4’e Dönüştür"
+msgstr "ID3v2.3’ü ID3v2.4’e Dönüştür"
 
 #: src/app/kde/kdemainwindow.cpp:310
 msgctxt "KdeMainWindow|"
@@ -796,7 +796,7 @@ msgstr "ID3v2.4’ü ID3v2.&3’e Dönüştür"
 #: src/app/kde/kdemainwindow.cpp:311
 msgctxt "KdeMainWindow|"
 msgid "Convert ID3v2.4 to ID3v2.3"
-msgstr "ID3v2.4’ü ID3v2.&3’e Dönüştür"
+msgstr "ID3v2.4’ü ID3v2.3’e Dönüştür"
 
 #: src/app/kde/kdemainwindow.cpp:318
 msgctxt "KdeMainWindow|"
@@ -851,7 +851,7 @@ msgstr "&Önceki Dosya"
 #: src/app/kde/kdemainwindow.cpp:344
 msgctxt "KdeMainWindow|"
 msgid "Select previous file"
-msgstr "Önceki dosya"
+msgstr "Önceki dosyayı seç"
 
 #: src/app/kde/kdemainwindow.cpp:350
 msgctxt "KdeMainWindow|"
@@ -861,7 +861,7 @@ msgstr "S&onraki Dosya"
 #: src/app/kde/kdemainwindow.cpp:351
 msgctxt "KdeMainWindow|"
 msgid "Select next file"
-msgstr "Sonraki dosya"
+msgstr "Sonraki dosyayı seç"
 
 #: src/app/kde/kdemainwindow.cpp:363
 #, qt-format
@@ -934,7 +934,7 @@ msgstr "Dosya Listesi"
 #: src/app/kde/kdemainwindow.cpp:426
 msgctxt "KdeMainWindow|"
 msgid "&Rename"
-msgstr "Yeniden Adlandır&r"
+msgstr "Yeniden Adlandı&r"
 
 #: src/app/kde/kdemainwindow.cpp:435
 msgctxt "KdeMainWindow|"
@@ -979,7 +979,7 @@ msgstr "açılacak klasör"
 #: src/app/kde/mainkde.cpp:134
 msgctxt "@default|"
 msgid "Audio Tag Editor"
-msgstr "Künye Düzenleyicisi"
+msgstr "Ses Künyesi Düzenleyicisi"
 
 #: src/app/qt/browserdialog.cpp:97
 msgctxt "BrowserDialog|"
@@ -1111,7 +1111,7 @@ msgstr "İ&ptal"
 #, qt-format
 msgctxt "ConfigDialog|"
 msgid "The keyboard shortcut '%1' is already assigned to '%2'."
-msgstr "“%1” kıayolu “%2” işlemi için kullanılıyor."
+msgstr "“%1” kısayolu “%2” işlemi için kullanılıyor."
 
 #: src/app/qt/kid3mainwindow.cpp:109
 msgctxt "Kid3MainWindow|"
@@ -1161,7 +1161,7 @@ msgstr "Y&eniden Yükle"
 #: src/app/qt/kid3mainwindow.cpp:184
 msgctxt "Kid3MainWindow|"
 msgid "Unload"
-msgstr "Kaldır"
+msgstr "Boşalt"
 
 #: src/app/qt/kid3mainwindow.cpp:194
 msgctxt "Kid3MainWindow|"
@@ -1197,13 +1197,13 @@ msgstr "İç&e Aktar…"
 #, qt-format
 msgctxt "Kid3MainWindow|"
 msgid "Import from %1"
-msgstr "Şuradan içe aktar: %1"
+msgstr "Şuradan İçe Aktar: %1"
 
 #: src/app/qt/kid3mainwindow.cpp:259 src/app/qt/kid3mainwindow.cpp:279
 #, qt-format
 msgctxt "Kid3MainWindow|"
 msgid "Import from %1..."
-msgstr "Şuradan içe aktar: %1…"
+msgstr "Şuradan İçe Aktar: %1…"
 
 #: src/app/qt/kid3mainwindow.cpp:289
 msgctxt "Kid3MainWindow|"
@@ -1218,7 +1218,7 @@ msgstr "Künyelerden İçe Aktar…"
 #: src/app/qt/kid3mainwindow.cpp:298
 msgctxt "Kid3MainWindow|"
 msgid "Automatic import"
-msgstr "Otomatik içe aktar"
+msgstr "Otomatik İçe Aktar"
 
 #: src/app/qt/kid3mainwindow.cpp:299
 msgctxt "Kid3MainWindow|"
@@ -1228,7 +1228,7 @@ msgstr "Oto&matik İçe Aktar…"
 #: src/app/qt/kid3mainwindow.cpp:307
 msgctxt "Kid3MainWindow|"
 msgid "Browse album cover artwork"
-msgstr "Kapat görseli ağına göz at"
+msgstr "Albüm kapağı görsellerine göz at"
 
 #: src/app/qt/kid3mainwindow.cpp:308
 msgctxt "Kid3MainWindow|"
@@ -1258,7 +1258,7 @@ msgstr "Çalma Listesi &Oluştur…"
 #: src/app/qt/kid3mainwindow.cpp:348
 msgctxt "Kid3MainWindow|"
 msgid "Quits the application"
-msgstr "Programdan çıkar"
+msgstr "Uygulamadan çıkar"
 
 #: src/app/qt/kid3mainwindow.cpp:349
 msgctxt "Kid3MainWindow|"
@@ -1288,7 +1288,7 @@ msgstr "Hiçbir dosyayı seçme"
 #: src/app/qt/kid3mainwindow.cpp:392
 msgctxt "Kid3MainWindow|"
 msgid "Dese&lect"
-msgstr "&Seçme"
+msgstr "Seçimi Ka&ldır"
 
 #: src/app/qt/kid3mainwindow.cpp:402
 msgctxt "Kid3MainWindow|"
@@ -1308,7 +1308,7 @@ msgstr "Seç&imi Tersine Çevir"
 #: src/app/qt/kid3mainwindow.cpp:419
 msgctxt "Kid3MainWindow|"
 msgid "Select previous file"
-msgstr "Önceki dosya"
+msgstr "Önceki dosyayı seç"
 
 #: src/app/qt/kid3mainwindow.cpp:420
 msgctxt "Kid3MainWindow|"
@@ -1318,7 +1318,7 @@ msgstr "&Önceki Dosya"
 #: src/app/qt/kid3mainwindow.cpp:438
 msgctxt "Kid3MainWindow|"
 msgid "Select next file"
-msgstr "Sonraki dosya"
+msgstr "Sonraki dosyayı seç"
 
 #: src/app/qt/kid3mainwindow.cpp:439
 msgctxt "Kid3MainWindow|"
@@ -1353,7 +1353,7 @@ msgstr "&Araçlar"
 #: src/app/qt/kid3mainwindow.cpp:494
 msgctxt "Kid3MainWindow|"
 msgid "Apply Filename Format"
-msgstr "Dosya Adı Yapısını Uygula"
+msgstr "Dosya Adı Biçimini Uygula"
 
 #: src/app/qt/kid3mainwindow.cpp:495
 msgctxt "Kid3MainWindow|"
@@ -1373,12 +1373,12 @@ msgstr "Kü&nye Biçimini Uygula"
 #: src/app/qt/kid3mainwindow.cpp:513
 msgctxt "Kid3MainWindow|"
 msgid "Apply Text Encoding"
-msgstr "Karakter Kodlaması Uygula"
+msgstr "Metin Kodlamasını Uygula"
 
 #: src/app/qt/kid3mainwindow.cpp:514
 msgctxt "Kid3MainWindow|"
 msgid "Apply Text &Encoding"
-msgstr "Karakt&er Kodlaması Uygula"
+msgstr "M&etin Kodlamasını Uygula"
 
 #: src/app/qt/kid3mainwindow.cpp:523
 msgctxt "Kid3MainWindow|"
@@ -1393,12 +1393,12 @@ msgstr "Klasörü &Yeniden Adlandır…"
 #: src/app/qt/kid3mainwindow.cpp:532
 msgctxt "Kid3MainWindow|"
 msgid "Number Tracks"
-msgstr "Parça Numaraları"
+msgstr "Parçaları Numaralandır"
 
 #: src/app/qt/kid3mainwindow.cpp:533
 msgctxt "Kid3MainWindow|"
 msgid "&Number Tracks..."
-msgstr "&Parça Numarları…"
+msgstr "&Parçaları Numaralandır…"
 
 #: src/app/qt/kid3mainwindow.cpp:541
 msgctxt "Kid3MainWindow|"
@@ -1413,22 +1413,22 @@ msgstr "&Süz…"
 #: src/app/qt/kid3mainwindow.cpp:553
 msgctxt "Kid3MainWindow|"
 msgid "Convert ID3v2.3 to ID3v2.4"
-msgstr "ID3v2.3 dönüştürmek için ID3v2.4"
+msgstr "ID3v2.3’ü ID3v2.4’e Dönüştür"
 
 #: src/app/qt/kid3mainwindow.cpp:554
 msgctxt "Kid3MainWindow|"
 msgid "Convert ID3v2.3 to ID3v2.&4"
-msgstr "ID3v2.3 dönüştürmek için ID3v2.&4"
+msgstr "ID3v2.3’ü ID3v2.&4’e Dönüştür"
 
 #: src/app/qt/kid3mainwindow.cpp:563
 msgctxt "Kid3MainWindow|"
 msgid "Convert ID3v2.4 to ID3v2.3"
-msgstr "ID3v2.4 dönüştürmek için ID3v2.3"
+msgstr "ID3v2.4’ü ID3v2.3’e Dönüştür"
 
 #: src/app/qt/kid3mainwindow.cpp:564
 msgctxt "Kid3MainWindow|"
 msgid "Convert ID3v2.4 to ID3v2.&3"
-msgstr "ID3v2.4 dönüştürmek için ID3v2.&3"
+msgstr "ID3v2.4’ü ID3v2.&3’e Dönüştür"
 
 #: src/app/qt/kid3mainwindow.cpp:576
 msgctxt "Kid3MainWindow|"
@@ -1483,7 +1483,7 @@ msgstr "Künyeleri Kendiliğinden Gizle"
 #: src/app/qt/kid3mainwindow.cpp:628
 msgctxt "Kid3MainWindow|"
 msgid "Auto &Hide Tags"
-msgstr "Künye &Kendiliğinden Gizle"
+msgstr "Künyeleri &Kendiliğinden Gizle"
 
 #: src/app/qt/kid3mainwindow.cpp:637
 msgctxt "Kid3MainWindow|"
@@ -1601,7 +1601,7 @@ msgstr "Dosya Listesi"
 #: src/app/qt/kid3mainwindow.cpp:808
 msgctxt "Kid3MainWindow|"
 msgid "&Rename"
-msgstr "Yeniden Adlandır&r"
+msgstr "Yeniden Adlandı&r"
 
 #: src/app/qt/kid3mainwindow.cpp:815
 msgctxt "Kid3MainWindow|"
@@ -1626,7 +1626,7 @@ msgstr " [değiştirildi]"
 #: src/app/qt/kid3mainwindow.cpp:1008
 msgctxt "Kid3MainWindow|"
 msgid "Audio Tag Editor"
-msgstr "Künye Düzenleyicisi"
+msgstr "Ses Künyesi Düzenleyicisi"
 
 #: src/app/qt/kid3mainwindow.cpp:1013
 msgctxt "Kid3MainWindow|"
@@ -1731,7 +1731,7 @@ msgstr "Standart Künyeler"
 #: src/core/config/batchimportsourcesmodel.cpp:172
 msgctxt "BatchImportSourcesModel|"
 msgid "Additional Tags"
-msgstr "Ek Özellikler"
+msgstr "Ek Künyeler"
 
 #: src/core/config/batchimportsourcesmodel.cpp:174
 msgctxt "BatchImportSourcesModel|"
@@ -1947,7 +1947,7 @@ msgstr "Klasör adı"
 #: src/core/model/commandformatreplacer.cpp:168
 msgctxt "@default|"
 msgid "Browser"
-msgstr "Göz At"
+msgstr "Tarayıcı"
 
 #: src/core/model/commandformatreplacer.cpp:174
 msgctxt "@default|"
@@ -2155,12 +2155,12 @@ msgstr "varyasyon başlangıcı"
 #: src/core/model/eventtimingcode.cpp:48
 msgctxt "@default|"
 msgid "key change"
-msgstr "akor değişikliği"
+msgstr "ton değişikliği"
 
 #: src/core/model/eventtimingcode.cpp:49
 msgctxt "@default|"
 msgid "time change"
-msgstr "zaman değişkliği"
+msgstr "ölçü değişikliği"
 
 #: src/core/model/eventtimingcode.cpp:50
 msgctxt "@default|"
@@ -2215,82 +2215,82 @@ msgstr "sövgü bitişi"
 #: src/core/model/eventtimingcode.cpp:60
 msgctxt "@default|"
 msgid "not predefined synch 0"
-msgstr "önden tanımlanmamış uyumlandırma 0"
+msgstr "önden tanımlı olmayan eşzamanlama 0"
 
 #: src/core/model/eventtimingcode.cpp:61
 msgctxt "@default|"
 msgid "not predefined synch 1"
-msgstr "önden tanımlanmamış uyumlandırma 1"
+msgstr "önden tanımlı olmayan eşzamanlama 1"
 
 #: src/core/model/eventtimingcode.cpp:62
 msgctxt "@default|"
 msgid "not predefined synch 2"
-msgstr "önden tanımlanmamış uyumlandırma 2"
+msgstr "önden tanımlı olmayan eşzamanlama 2"
 
 #: src/core/model/eventtimingcode.cpp:63
 msgctxt "@default|"
 msgid "not predefined synch 3"
-msgstr "önden tanımlanmamış uyumlandırma 3"
+msgstr "önden tanımlı olmayan eşzamanlama 3"
 
 #: src/core/model/eventtimingcode.cpp:64
 msgctxt "@default|"
 msgid "not predefined synch 4"
-msgstr "önden tanımlanmamış uyumlandırma 4"
+msgstr "önden tanımlı olmayan eşzamanlama 4"
 
 #: src/core/model/eventtimingcode.cpp:65
 msgctxt "@default|"
 msgid "not predefined synch 5"
-msgstr "önden tanımlanmamış uyumlandırma 5"
+msgstr "önden tanımlı olmayan eşzamanlama 5"
 
 #: src/core/model/eventtimingcode.cpp:66
 msgctxt "@default|"
 msgid "not predefined synch 6"
-msgstr "önden tanımlanmamış uyumlandırma 6"
+msgstr "önden tanımlı olmayan eşzamanlama 6"
 
 #: src/core/model/eventtimingcode.cpp:67
 msgctxt "@default|"
 msgid "not predefined synch 7"
-msgstr "önden tanımlanmamış uyumlandırma 7"
+msgstr "önden tanımlı olmayan eşzamanlama 7"
 
 #: src/core/model/eventtimingcode.cpp:68
 msgctxt "@default|"
 msgid "not predefined synch 8"
-msgstr "önden tanımlanmamış uyumlandırma 8"
+msgstr "önden tanımlı olmayan eşzamanlama 8"
 
 #: src/core/model/eventtimingcode.cpp:69
 msgctxt "@default|"
 msgid "not predefined synch 9"
-msgstr "önden tanımlanmamış uyumlandırma 9"
+msgstr "önden tanımlı olmayan eşzamanlama 9"
 
 #: src/core/model/eventtimingcode.cpp:70
 msgctxt "@default|"
 msgid "not predefined synch A"
-msgstr "önden tanımlanmamış uyumlandırma A"
+msgstr "önden tanımlı olmayan eşzamanlama A"
 
 #: src/core/model/eventtimingcode.cpp:71
 msgctxt "@default|"
 msgid "not predefined synch B"
-msgstr "önden tanımlanmamış uyumlandırma B"
+msgstr "önden tanımlı olmayan eşzamanlama B"
 
 #: src/core/model/eventtimingcode.cpp:72
 msgctxt "@default|"
 msgid "not predefined synch C"
-msgstr "önden tanımlanmamış uyumlandırma C"
+msgstr "önden tanımlı olmayan eşzamanlama C"
 
 #: src/core/model/eventtimingcode.cpp:73
 msgctxt "@default|"
 msgid "not predefined synch D"
-msgstr "önden tanımlanmamış uyumlandırma D"
+msgstr "önden tanımlı olmayan eşzamanlama D"
 
 #: src/core/model/eventtimingcode.cpp:74
 msgctxt "@default|"
 msgid "not predefined synch E"
-msgstr "önden tanımlanmamış uyumlandırma E"
+msgstr "önden tanımlı olmayan eşzamanlama E"
 
 #: src/core/model/eventtimingcode.cpp:75
 msgctxt "@default|"
 msgid "not predefined synch F"
-msgstr "önden tanımlanmamış uyumlandırma F"
+msgstr "önden tanımlı olmayan eşzamanlama F"
 
 #: src/core/model/eventtimingcode.cpp:76
 msgctxt "@default|"
@@ -2436,7 +2436,7 @@ msgstr "Ses"
 #: src/core/model/frametablemodel.cpp:169
 msgctxt "FrameTableModel|"
 msgid "File ID"
-msgstr "Dosya Kimlik"
+msgstr "Dosya Kimliği"
 
 #: src/core/model/frametablemodel.cpp:312
 msgctxt "FrameTableModel|"
@@ -2496,7 +2496,7 @@ msgstr "Klasör"
 #: src/core/model/taggedfilesystemmodel.cpp:125
 msgctxt "TaggedFileSystemModel|"
 msgid "Modified"
-msgstr "Değiştirilme"
+msgstr " Değiştirildi"
 
 #: src/core/model/tagsearcher.cpp:198
 msgctxt "TagSearcher|"
@@ -2522,7 +2522,7 @@ msgstr "Zaman"
 #: src/core/model/timeeventmodel.cpp:126
 msgctxt "TimeEventModel|"
 msgid "Event Code"
-msgstr "Kod"
+msgstr "Olay Kodu"
 
 #: src/core/model/timeeventmodel.cpp:128
 msgctxt "TimeEventModel|"
@@ -2537,7 +2537,7 @@ msgstr "Parça"
 #: src/core/model/trackdatamodel.cpp:184
 msgctxt "TrackDataModel|"
 msgid "Absolute path to file"
-msgstr "Dosya Kimlik"
+msgstr "Dosyanın mutlak yolu"
 
 #: src/core/model/trackdatamodel.cpp:186
 msgctxt "TrackDataModel|"
@@ -2557,7 +2557,7 @@ msgstr "Süre"
 #: src/core/tags/frame.cpp:46
 msgctxt "@default|"
 msgid "Text Encoding"
-msgstr "Karakter Kodlaması"
+msgstr "Metin Kodlaması"
 
 #: src/core/tags/frame.cpp:47
 msgctxt "@default|"
@@ -2654,7 +2654,7 @@ msgstr "Sol Üst Ses Sınırı"
 #: src/core/tags/frame.cpp:67
 msgctxt "@default|"
 msgid "Timestamp Format"
-msgstr "Timestamp biçimi"
+msgstr "Zaman Damgası Biçimi"
 
 #: src/core/tags/frame.cpp:68
 msgctxt "@default|"
@@ -2726,7 +2726,7 @@ msgstr "Birim olarak MPEG çerçeveleri"
 #: src/core/tags/frame.cpp:94
 msgctxt "@default|"
 msgid "Milliseconds as unit"
-msgstr "MBirim olarak milisaniye"
+msgstr "Birim olarak milisaniye"
 
 #: src/core/tags/frame.cpp:100 src/core/tags/frame.cpp:163
 #: src/gui/widgets/timeeventeditor.cpp:354
@@ -2742,7 +2742,7 @@ msgstr "Yazı Çevrimi"
 #: src/core/tags/frame.cpp:102
 msgctxt "@default|"
 msgid "Movement/part name"
-msgstr "Hareket/Bölüm adı"
+msgstr "Bölüm/kısım adı"
 
 #: src/core/tags/frame.cpp:103
 msgctxt "@default|"
@@ -2869,7 +2869,7 @@ msgstr "Gruplama"
 #: src/core/tags/frame.cpp:159
 msgctxt "@default|"
 msgid "Initial Key"
-msgstr "İlk Anahtar"
+msgstr "Başlangıç Tonu"
 
 #: src/core/tags/frame.cpp:160
 msgctxt "@default|"
@@ -2909,7 +2909,7 @@ msgstr "Özgün Tarih"
 #: src/core/tags/frame.cpp:170
 msgctxt "@default|"
 msgid "Performer"
-msgstr "Sanatçı"
+msgstr "İcracı"
 
 #: src/core/tags/frame.cpp:171
 msgctxt "@default|"
@@ -2924,7 +2924,7 @@ msgstr "Yayıncı"
 #: src/core/tags/frame.cpp:173
 msgctxt "@default|"
 msgid "Release Country"
-msgstr "Yayımlanan Ülke"
+msgstr "Yayımlandığı Ülke"
 
 #: src/core/tags/frame.cpp:174 src/core/tags/frame.cpp:293
 msgctxt "@default|"
@@ -2934,32 +2934,32 @@ msgstr "Remiksleyen"
 #: src/core/tags/frame.cpp:175
 msgctxt "@default|"
 msgid "Sort Album"
-msgstr "Albüme Göre Sırala"
+msgstr "Albüm Sıralaması"
 
 #: src/core/tags/frame.cpp:176 src/core/tags/frame.cpp:307
 msgctxt "@default|"
 msgid "Sort Album Artist"
-msgstr "Albüm Sanatçısına Göre Sırala"
+msgstr "Albüm Sanatçısı Sıralaması"
 
 #: src/core/tags/frame.cpp:177
 msgctxt "@default|"
 msgid "Sort Artist"
-msgstr "Sanatçıya Göre Sırala"
+msgstr "Sanatçı Sıralaması"
 
 #: src/core/tags/frame.cpp:178
 msgctxt "@default|"
 msgid "Sort Composer"
-msgstr "Besteciye Göre Sırala"
+msgstr "Besteci Sıralaması"
 
 #: src/core/tags/frame.cpp:179
 msgctxt "@default|"
 msgid "Sort Name"
-msgstr "Ada Göre Sırala"
+msgstr "Ad Sıralaması"
 
 #: src/core/tags/frame.cpp:180
 msgctxt "@default|"
 msgid "Subtitle"
-msgstr "Alt Yazı"
+msgstr "Alt Başlık"
 
 #: src/core/tags/frame.cpp:181
 msgctxt "@default|"
@@ -2984,7 +2984,7 @@ msgstr "Yayım Tarihi"
 #: src/core/tags/frame.cpp:186
 msgctxt "@default|"
 msgid "Work"
-msgstr "Çalışma"
+msgstr "Eser"
 
 #: src/core/tags/frame.cpp:206
 msgctxt "@default|"
@@ -3054,12 +3054,12 @@ msgstr "MPEG Tarama Tablosu"
 #: src/core/tags/frame.cpp:221 src/core/tags/frame.cpp:342
 msgctxt "@default|"
 msgid "Movement Number"
-msgstr "Hareket Numarası"
+msgstr "Bölüm Numarası"
 
 #: src/core/tags/frame.cpp:222 src/core/tags/frame.cpp:341
 msgctxt "@default|"
 msgid "Movement Name"
-msgstr "Hareket Adı"
+msgstr "Bölüm Adı"
 
 #: src/core/tags/frame.cpp:223
 msgctxt "@default|"
@@ -3144,7 +3144,7 @@ msgstr "Özgün Yayım Zamanı"
 #: src/core/tags/frame.cpp:243
 msgctxt "@default|"
 msgid "Recording Time"
-msgstr "Kayıt Süresi"
+msgstr "Kayıt Zamanı"
 
 #: src/core/tags/frame.cpp:244
 msgctxt "@default|"
@@ -3189,7 +3189,7 @@ msgstr "Dosyanın Sahibi"
 #: src/core/tags/frame.cpp:253
 msgctxt "@default|"
 msgid "Produced Notice"
-msgstr "Üretilen Uyarı"
+msgstr "Yapım Bildirimi"
 
 #: src/core/tags/frame.cpp:254 src/core/tags/frame.cpp:292
 msgctxt "@default|"
@@ -3475,7 +3475,7 @@ msgstr "Ülke Kodu"
 #: src/core/tags/frame.cpp:333
 msgctxt "@default|"
 msgid "Sort Show"
-msgstr "Programı Sırala"
+msgstr "Program Sıralaması"
 
 #: src/core/tags/frame.cpp:334
 msgctxt "@default|"
@@ -3510,12 +3510,12 @@ msgstr "Sezon"
 #: src/core/tags/frame.cpp:343
 msgctxt "@default|"
 msgid "Movement Count"
-msgstr "Hareket Sayısı"
+msgstr "Bölüm Sayısı"
 
 #: src/core/tags/frame.cpp:344
 msgctxt "@default|"
 msgid "Show Work & Movement"
-msgstr "Çalışmayı ve Hareketi Göster"
+msgstr "Eseri ve Bölümü Göster"
 
 #: src/core/tags/frame.cpp:346
 msgctxt "@default|"
@@ -3560,7 +3560,7 @@ msgstr "Arşiv Konumu"
 #: src/core/tags/frame.cpp:354
 msgctxt "@default|"
 msgid "Commissioned"
-msgstr "Yayında"
+msgstr "Sipariş Eden"
 
 #: src/core/tags/frame.cpp:355
 msgctxt "@default|"
@@ -3575,7 +3575,7 @@ msgstr "Boyutlar"
 #: src/core/tags/frame.cpp:357
 msgctxt "@default|"
 msgid "Dots Per Inch"
-msgstr "Inç Başına Nokta"
+msgstr "İnç Başına Nokta"
 
 #: src/core/tags/frame.cpp:358
 msgctxt "@default|"
@@ -3611,7 +3611,7 @@ msgstr "Kaynak Biçimi"
 #, qt-format
 msgctxt "@default|"
 msgid "Tag %1"
-msgstr "Tag %1"
+msgstr "Künye %1"
 
 #: src/core/tags/frame.cpp:1281
 msgctxt "@default|"
@@ -3631,17 +3631,17 @@ msgstr "Boş değilse k1’i öne, k2’yi arkaya ekle"
 #: src/core/tags/framenotice.cpp:184
 msgctxt "@default|"
 msgid "Truncated"
-msgstr "Kirpilmış"
+msgstr "Kısaltılmış"
 
 #: src/core/tags/framenotice.cpp:185
 msgctxt "@default|"
 msgid "Size is too large"
-msgstr "Bayt sayısı fazla büyük"
+msgstr "Boyut pek büyük"
 
 #: src/core/tags/framenotice.cpp:186
 msgctxt "@default|"
 msgid "Must be unique"
-msgstr "Eşsiz olmalı"
+msgstr "Benzersiz olmalı"
 
 #: src/core/tags/framenotice.cpp:187
 msgctxt "@default|"
@@ -3661,27 +3661,27 @@ msgstr "Sahibi boş olamaz"
 #: src/core/tags/framenotice.cpp:190
 msgctxt "@default|"
 msgid "Must be numeric"
-msgstr "Sayısal ya olmalı"
+msgstr "Sayısal olmalı"
 
 #: src/core/tags/framenotice.cpp:191
 msgctxt "@default|"
 msgid "Must be numeric or number/total"
-msgstr "Sayısal olmalı veya sayı/toplam"
+msgstr "Sayısal veya sayı/toplam olmalı"
 
 #: src/core/tags/framenotice.cpp:192
 msgctxt "@default|"
 msgid "Format is DDMM"
-msgstr "Biçim bir DDMM"
+msgstr "Biçim: DDMM"
 
 #: src/core/tags/framenotice.cpp:193
 msgctxt "@default|"
 msgid "Format is HHMM"
-msgstr "Biçim bir HHMM"
+msgstr "Biçim: HHMM"
 
 #: src/core/tags/framenotice.cpp:194
 msgctxt "@default|"
 msgid "Format is YYYY"
-msgstr "Biçim bir YYYY"
+msgstr "Biçim: YYYY"
 
 #: src/core/tags/framenotice.cpp:195
 msgctxt "@default|"
@@ -3691,7 +3691,7 @@ msgstr "Bir yıl ve boşluk karakteriyle başlamalı"
 #: src/core/tags/framenotice.cpp:196
 msgctxt "@default|"
 msgid "Must be ISO 8601 date/time"
-msgstr "ISO 8601 zaman etiketli olmalı"
+msgstr "ISO 8601 tarihi/saati olmalı"
 
 #: src/core/tags/framenotice.cpp:197
 msgctxt "@default|"
@@ -3699,13 +3699,13 @@ msgid ""
 "Must be musical key, 3 characters, A-G, b, #, m, o\n"
 "or Camelot wheel value 1A-12A, 1B-12B"
 msgstr ""
-"İlk anahtar olmalı, 3 karakter, A–G, b, #, m, o\n"
+"Müzik tonu olmalı, 3 karakter, A–G, b, #, m, o\n"
 "veya Camelot Wheel değeri 1A-12A, 1B-12B"
 
 #: src/core/tags/framenotice.cpp:199
 msgctxt "@default|"
 msgid "Must have ISO 639-2 language code, 3 lowercase characters"
-msgstr "Geçerli bir ISO 639 dil kodu değildir"
+msgstr "3 küçük harften oluşan bir ISO 639-2 dil kodu olmalı"
 
 #: src/core/tags/framenotice.cpp:200
 msgctxt "@default|"
@@ -3785,7 +3785,7 @@ msgstr "Şarkı söylenirken"
 #: src/core/tags/pictureframe.cpp:57
 msgctxt "@default|"
 msgid "Movie/video screen capture"
-msgstr "Film / Video"
+msgstr "Film/video ekran görüntüsü"
 
 #: src/core/tags/pictureframe.cpp:58
 msgctxt "@default|"
@@ -3810,7 +3810,7 @@ msgstr "Yapımcı/Stüdyo Logosu"
 #: src/core/tags/trackdata.cpp:204
 msgctxt "@default|"
 msgid "Absolute path to file"
-msgstr "Dosya Kimlik"
+msgstr "Dosyanın mutlak yolu"
 
 #: src/core/tags/trackdata.cpp:210
 msgctxt "@default|"
@@ -3840,12 +3840,12 @@ msgstr "Uzantı"
 #: src/core/tags/trackdata.cpp:259
 msgctxt "@default|"
 msgid "Bitrate"
-msgstr "Örnekleme hızı"
+msgstr "Bit hızı"
 
 #: src/core/tags/trackdata.cpp:269
 msgctxt "@default|"
 msgid "Samplerate"
-msgstr "Örnekleme oranı"
+msgstr "Örnekleme hızı"
 
 #: src/core/tags/trackdata.cpp:276
 msgctxt "@default|"
@@ -3855,7 +3855,7 @@ msgstr "Kanallar"
 #: src/core/tags/trackdata.cpp:281
 msgctxt "@default|"
 msgid "Codec"
-msgstr "Kodlayıcı"
+msgstr "Kod çözücü"
 
 #: src/core/tags/trackdata.cpp:286
 msgctxt "@default|"
@@ -3870,22 +3870,22 @@ msgstr "HTML Kaçışı"
 #: src/core/tags/trackdata.cpp:297
 msgctxt "@default|"
 msgid "Strip control characters"
-msgstr ""
+msgstr "Denetim karakterlerini soy"
 
 #: src/core/tags/trackdata.cpp:302
 msgctxt "@default|"
 msgid "Wrap escaped in double quotes"
-msgstr ""
+msgstr "Kaçırılmış olarak çift tırnak içine al"
 
 #: src/core/tags/trackdata.cpp:307
 msgctxt "@default|"
 msgid "Wrap escaped in CDATA"
-msgstr ""
+msgstr "Kaçırılmış olarak CDATA içine al"
 
 #: src/gui/dialogs/batchimportdialog.cpp:169
 msgctxt "BatchImportDialog|"
 msgid "Automatic Import"
-msgstr "Otomatik al"
+msgstr "Otomatik İçe Aktar"
 
 #: src/gui/dialogs/batchimportdialog.cpp:185
 msgctxt "BatchImportDialog|"
@@ -3935,7 +3935,7 @@ msgstr "Klasör Okunuyor"
 #: src/gui/dialogs/batchimportdialog.cpp:493
 msgctxt "BatchImportDialog|"
 msgid "Started"
-msgstr "Başlamış"
+msgstr "Başlatıldı"
 
 #: src/gui/dialogs/batchimportdialog.cpp:496
 msgctxt "BatchImportDialog|"
@@ -4010,7 +4010,7 @@ msgstr "&Standart Künyeler"
 #: src/gui/dialogs/batchimportsourcedialog.cpp:76
 msgctxt "BatchImportSourceDialog|"
 msgid "&Additional Tags"
-msgstr "&Ek Özellikler"
+msgstr "&Ek Künyeler"
 
 #: src/gui/dialogs/batchimportsourcedialog.cpp:78
 msgctxt "BatchImportSourceDialog|"
@@ -4122,7 +4122,7 @@ msgstr "Türü, sayısal dizge yerine metin olarak göster"
 #: src/gui/dialogs/configdialogpages.cpp:212
 msgctxt "ConfigDialogPages|"
 msgid "&WAV files with lowercase id3 chunk"
-msgstr "Küçük id3 parça ile &WAV dosyalarını"
+msgstr "Küçük harfli id3 parçalı &WAV dosyaları"
 
 #: src/gui/dialogs/configdialogpages.cpp:214
 msgctxt "ConfigDialogPages|"
@@ -4147,7 +4147,7 @@ msgstr "ID3v2.4.0"
 #: src/gui/dialogs/configdialogpages.cpp:256
 msgctxt "ConfigDialogPages|"
 msgid "Track number &digits:"
-msgstr "&Hane sayısı:"
+msgstr "Parça numarası &basamağı:"
 
 #: src/gui/dialogs/configdialogpages.cpp:263
 msgctxt "ConfigDialogPages|"
@@ -4187,7 +4187,7 @@ msgstr "Küçültme yapma"
 #: src/gui/dialogs/configdialogpages.cpp:303
 msgctxt "ConfigDialogPages|"
 msgid "Avoid insert"
-msgstr "Yerleştirmeden kaçın"
+msgstr "Araya eklemekten kaçın"
 
 #: src/gui/dialogs/configdialogpages.cpp:315
 msgctxt "ConfigDialogPages|"
@@ -4222,7 +4222,7 @@ msgstr "Ögeleri yeniden sıralamak için sürükleyin ve bırakın"
 #: src/gui/dialogs/configdialogpages.cpp:372
 msgctxt "ConfigDialogPages|"
 msgid "&Quick Access Frames"
-msgstr "Hızlı E&rişim Çerçeveleri"
+msgstr "Tez E&rişim Çerçeveleri"
 
 #: src/gui/dialogs/configdialogpages.cpp:379
 msgctxt "ConfigDialogPages|"
@@ -4353,7 +4353,7 @@ msgstr "Çalma Listesi"
 #: src/gui/dialogs/configdialogpages.cpp:532
 msgctxt "ConfigDialogPages|"
 msgid "&Filename Format"
-msgstr "&Dosya adı Biçimi"
+msgstr "&Dosya Adı Biçimi"
 
 #: src/gui/dialogs/configdialogpages.cpp:548
 msgctxt "ConfigDialogPages|"
@@ -4373,7 +4373,7 @@ msgstr "Tarayıcı"
 #: src/gui/dialogs/configdialogpages.cpp:595
 msgctxt "ConfigDialogPages|"
 msgid "Web &browser:"
-msgstr "İnternet &tarayıcısı:"
+msgstr "Web &tarayıcısı:"
 
 #: src/gui/dialogs/configdialogpages.cpp:604
 msgctxt "ConfigDialogPages|"
@@ -4413,7 +4413,7 @@ msgstr "&Vekil sunucu:"
 #: src/gui/dialogs/configdialogpages.cpp:654
 msgctxt "ConfigDialogPages|"
 msgid "&Use authentication with proxy"
-msgstr "Vekil s&unucu ile yetkilendirme kullan"
+msgstr "Vekil s&unucu ile kimlik doğrulama kullan"
 
 #: src/gui/dialogs/configdialogpages.cpp:656
 msgctxt "ConfigDialogPages|"
@@ -4469,7 +4469,7 @@ msgstr "Pan&oya"
 #: src/gui/dialogs/editframefieldsdialog.cpp:1203
 msgctxt "BinaryOpenSave|"
 msgid "&Import..."
-msgstr "A&l…"
+msgstr "İçe A&ktar…"
 
 #: src/gui/dialogs/editframefieldsdialog.cpp:1204
 msgctxt "BinaryOpenSave|"
@@ -4600,7 +4600,7 @@ msgstr "&Kapat"
 #: src/gui/dialogs/filterdialog.cpp:182
 msgctxt "FilterDialog|"
 msgid "Started"
-msgstr "Başlamış"
+msgstr "Başlatıldı"
 
 #: src/gui/dialogs/filterdialog.cpp:198
 msgctxt "FilterDialog|"
@@ -4661,7 +4661,7 @@ msgstr "Seçenekler"
 #: src/gui/dialogs/findreplacedialog.cpp:105
 msgctxt "FindReplaceDialog|"
 msgid "&Match case"
-msgstr "&Eşleşme durumu"
+msgstr "&BÜYÜK/küçük harf eşleştir"
 
 #: src/gui/dialogs/findreplacedialog.cpp:107
 msgctxt "FindReplaceDialog|"
@@ -4792,7 +4792,7 @@ msgstr "İ&ptal"
 #: src/qml/app/NumberTracksDialog.qml:32
 msgctxt "NumberTracksDialog|"
 msgid "Number Tracks"
-msgstr "Parça Numaraları"
+msgstr "Parçaları Numaralandır"
 
 #: src/gui/dialogs/numbertracksdialog.cpp:58
 msgctxt "NumberTracksDialog|"
@@ -4907,7 +4907,7 @@ msgstr "Do&sya adı ile sırala"
 #: src/gui/dialogs/playlistdialog.cpp:192
 msgctxt "PlaylistDialog|"
 msgid "Sort by &tag field"
-msgstr "Kü&nye adıyla sırala"
+msgstr "Kü&nye alanıyla sırala"
 
 #: src/gui/dialogs/playlistdialog.cpp:209
 msgctxt "PlaylistDialog|"
@@ -4952,7 +4952,7 @@ msgstr "İ&ptal"
 #: src/gui/dialogs/playlisteditdialog.cpp:114
 msgctxt "PlaylistEditDialog|"
 msgid "Playlist"
-msgstr "Parça listesi"
+msgstr "Çalma Listesi"
 
 #: src/gui/dialogs/playlisteditdialog.cpp:120
 msgctxt "PlaylistEditDialog|"
@@ -5051,7 +5051,7 @@ msgstr "C&GI Yolu:"
 #: src/gui/dialogs/serverimportdialog.cpp:99
 msgctxt "ServerImportDialog|"
 msgid "&Token:"
-msgstr "&Sembol:"
+msgstr "&Jeton:"
 
 #: src/gui/dialogs/serverimportdialog.cpp:107
 msgctxt "ServerImportDialog|"
@@ -5101,7 +5101,7 @@ msgstr "Şarkı Adı / Sanatçı — Albüm"
 #: src/gui/dialogs/servertrackimportdialog.cpp:120
 msgctxt "ServerTrackImportDialog|"
 msgid "State"
-msgstr "Konum"
+msgstr "Durum"
 
 #: src/gui/dialogs/servertrackimportdialog.cpp:128
 msgctxt "ServerTrackImportDialog|"
@@ -5149,7 +5149,7 @@ msgstr "Hiç sonuç seçilmedi"
 #: src/gui/dialogs/tagimportdialog.cpp:55
 msgctxt "TagImportDialog|"
 msgid "Import from Tags"
-msgstr "Künyeden İçe Aktar"
+msgstr "Künyelerden İçe Aktar"
 
 #: src/gui/dialogs/tagimportdialog.cpp:61
 msgctxt "TagImportDialog|"
@@ -5245,7 +5245,7 @@ msgstr "işaretli"
 #: src/gui/forms/accessibilityhelper.cpp:131
 msgctxt "AccessibilityHelper|"
 msgid "partially checked"
-msgstr "kısmî olarak işaretli"
+msgstr "kısmi olarak işaretli"
 
 #: src/gui/forms/accessibilityhelper.cpp:135
 #: src/gui/forms/accessibilityhelper.cpp:415
@@ -5412,7 +5412,7 @@ msgstr "Süzgeç"
 #, qt-format
 msgctxt "BaseMainWindowImpl|"
 msgid " [filtered %1/%2]"
-msgstr " [süzgeci %1/%2]"
+msgstr " [%1/%2 süzüldü]"
 
 #: src/gui/forms/basemainwindow.cpp:1397
 msgctxt "BaseMainWindowImpl|"
@@ -5470,7 +5470,7 @@ msgstr "Çöp Kutusuna Taşı"
 #: src/gui/forms/basemainwindow.cpp:1669
 msgctxt "BaseMainWindowImpl|"
 msgid "Folder must be empty.\n"
-msgstr "Klasör adı boş olmalıdır.\n"
+msgstr "Klasör boş olmalıdır.\n"
 
 #: src/gui/forms/basemainwindow.cpp:1670
 msgctxt "BaseMainWindowImpl|"
@@ -5615,7 +5615,7 @@ msgstr "Künye %1"
 #, qt-format
 msgctxt "Kid3Form|"
 msgid "Filename from Tag %1"
-msgstr "%1 künyesi konumundan dosya adı"
+msgstr "Künye %1 ögesinden dosya adı"
 
 #: src/gui/forms/kid3form.cpp:444
 msgctxt "Kid3Form|"
@@ -5626,7 +5626,7 @@ msgstr "Şuraya:"
 #, qt-format
 msgctxt "Kid3Form|"
 msgid "Tag %1 from Filename"
-msgstr "Şunu dosya adından künyele: %1"
+msgstr "Dosya adından Künye %1"
 
 #: src/gui/forms/kid3form.cpp:470
 #, qt-format
@@ -5638,7 +5638,7 @@ msgstr "“Künye %1” bölümünü daraltın veya genişletin"
 #, qt-format
 msgctxt "Kid3Form|"
 msgid "Tag &%1"
-msgstr "Künye&%1"
+msgstr "Künye &%1"
 
 #: src/gui/forms/kid3form.cpp:514
 #, qt-format
@@ -5784,12 +5784,12 @@ msgstr "Bitiş zamanı"
 #: src/gui/widgets/chaptereditor.cpp:52
 msgctxt "ChapterEditor|"
 msgid "Start offset"
-msgstr "Ofseti başlat"
+msgstr "Başlangıç ofseti"
 
 #: src/gui/widgets/chaptereditor.cpp:53
 msgctxt "ChapterEditor|"
 msgid "End offset"
-msgstr "Bitiş Konumu"
+msgstr "Bitiş ofseti"
 
 #: src/gui/widgets/configtable.cpp:46
 msgctxt "ConfigTable|"
@@ -5814,7 +5814,7 @@ msgstr "Satırı &Temizle"
 #: src/gui/widgets/filenameformatbox.cpp:46
 msgctxt "FilenameFormatBox|"
 msgid "Use for playlist and folder names"
-msgstr "Çalma listesi ve klasör adlarını kullan"
+msgstr "Çalma listesi ve klasör adları için kullan"
 
 #: src/gui/widgets/filenameformatbox.cpp:47
 msgctxt "FilenameFormatBox|"
@@ -5824,12 +5824,12 @@ msgstr "En büyük uzunluk:"
 #: src/gui/widgets/formatbox.cpp:51
 msgctxt "FormatBox|"
 msgid "Automatically apply format"
-msgstr "Kendiliğinden biçimi uygula"
+msgstr "Biçimi kendiliğinden uygula"
 
 #: src/gui/widgets/formatbox.cpp:65
 msgctxt "FormatBox|"
 msgid "String replacement:"
-msgstr "Değiştirme dizgesi:"
+msgstr "Dizge değiştirme:"
 
 #: src/gui/widgets/formatbox.cpp:67
 msgctxt "FormatBox|"
@@ -5849,7 +5849,7 @@ msgstr "Harf biçimi dönüştürmesi:"
 #: src/gui/widgets/formatbox.cpp:76
 msgctxt "FormatBox|"
 msgid "Locale:"
-msgstr "Dil:"
+msgstr "Yerel ayar:"
 
 #: src/gui/widgets/formatlistedit.cpp:89
 msgctxt "FormatListEdit|"
@@ -5869,7 +5869,7 @@ msgstr "Yeni"
 #: src/gui/widgets/frametable.cpp:72 src/gui/widgets/frametable.cpp:74
 msgctxt "FrameTable|"
 msgid "WWW Audio Source"
-msgstr "Ses dosyasının WWW"
+msgstr "WWW Ses Kaynağı"
 
 #: src/gui/widgets/frametable.cpp:214
 msgctxt "FrameTable|"
@@ -6061,7 +6061,7 @@ msgstr "Şarkı Sözleri"
 #: src/gui/widgets/timeeventeditor.cpp:434
 msgctxt "TimeEventEditor|"
 msgid "Offset"
-msgstr "Konum"
+msgstr "Ofset"
 
 #: src/gui/widgets/timeeventeditor.cpp:434
 msgctxt "TimeEventEditor|"
@@ -6096,17 +6096,17 @@ msgstr "&Konuma Git"
 #: src/plugins/acoustidimport/musicbrainzclient.cpp:212
 msgctxt "@default|"
 msgid "MusicBrainz Fingerprint"
-msgstr "MusicBrainz Parmak İzinden"
+msgstr "MusicBrainz Parmak İzi"
 
 #: src/plugins/acoustidimport/musicbrainzclient.cpp:288
 msgctxt "MusicBrainzClient|"
 msgid "Unrecognized"
-msgstr "Tanımlanamayan"
+msgstr "Tanınmadı"
 
 #: src/plugins/acoustidimport/musicbrainzclient.cpp:299
 msgctxt "MusicBrainzClient|"
 msgid "Recognized"
-msgstr "Tanımlanan"
+msgstr "Tanındı"
 
 #: src/plugins/acoustidimport/musicbrainzclient.cpp:299
 msgctxt "MusicBrainzClient|"
@@ -6126,7 +6126,7 @@ msgstr "Hata"
 #: src/plugins/acoustidimport/musicbrainzclient.cpp:348
 msgctxt "MusicBrainzClient|"
 msgid "Fingerprint"
-msgstr "Parmak İzinden"
+msgstr "Parmak İzi"
 
 #: src/plugins/acoustidimport/musicbrainzclient.cpp:357
 msgctxt "MusicBrainzClient|"
@@ -6151,7 +6151,7 @@ msgstr "gnudb.org"
 #: src/plugins/musicbrainzimport/musicbrainzimporter.cpp:55
 msgctxt "@default|"
 msgid "MusicBrainz Release"
-msgstr "MusicBrainz Sürümünden"
+msgstr "MusicBrainz Yayımı"
 
 #: src/plugins/taglibmetadata/taglibasfsupport.cpp:560
 msgctxt "@default|"
@@ -6251,7 +6251,7 @@ msgstr "MVNM — Bölüm adı"
 #: src/plugins/taglibmetadata/taglibmpegsupport.cpp:482
 msgctxt "@default|"
 msgid "OWNE - Ownership frame"
-msgstr "OWNE — Sahip çerçeve"
+msgstr "OWNE — Sahiplik çerçevesi"
 
 #: src/plugins/taglibmetadata/taglibmpegsupport.cpp:483
 msgctxt "@default|"
@@ -6276,12 +6276,12 @@ msgstr "POPM — Popülerlik ölçümü"
 #: src/plugins/taglibmetadata/taglibmpegsupport.cpp:489
 msgctxt "@default|"
 msgid "POSS - Position synchronisation frame"
-msgstr "POSS — Pozisyon senkronizasyon çerçevesi"
+msgstr "POSS — Konum eşzamanlama çerçevesi"
 
 #: src/plugins/taglibmetadata/taglibmpegsupport.cpp:490
 msgctxt "@default|"
 msgid "RBUF - Recommended buffer size"
-msgstr "RBUF — Önerilen tampon bellek boyutu"
+msgstr "RBUF — Önerilen ara bellek boyutu"
 
 #: src/plugins/taglibmetadata/taglibmpegsupport.cpp:491
 msgctxt "@default|"
@@ -6291,7 +6291,7 @@ msgstr "RVA2 — Bağıl ses düzeyi ayarı (2)"
 #: src/plugins/taglibmetadata/taglibmpegsupport.cpp:492
 msgctxt "@default|"
 msgid "RVRB - Reverb"
-msgstr "RVRB — Reverb"
+msgstr "RVRB — Yankı"
 
 #: src/plugins/taglibmetadata/taglibmpegsupport.cpp:493
 msgctxt "@default|"
@@ -6306,12 +6306,12 @@ msgstr "SIGN — İmza çerçevesi"
 #: src/plugins/taglibmetadata/taglibmpegsupport.cpp:495
 msgctxt "@default|"
 msgid "SYLT - Synchronized lyric/text"
-msgstr "SYLT — Senkronize edilmiş şarkı sözü/metin"
+msgstr "SYLT — Eşzamanlı şarkı sözü/metin"
 
 #: src/plugins/taglibmetadata/taglibmpegsupport.cpp:496
 msgctxt "@default|"
 msgid "SYTC - Synchronized tempo codes"
-msgstr "SYTC — Senkronize edilmiş tempo açıcıları"
+msgstr "SYTC — Eşzamanlı tempo kodları"
 
 #: src/plugins/taglibmetadata/taglibmpegsupport.cpp:497
 msgctxt "@default|"
@@ -6331,7 +6331,7 @@ msgstr "TCAT — Pod yayını kategorisi"
 #: src/plugins/taglibmetadata/taglibmpegsupport.cpp:502
 msgctxt "@default|"
 msgid "TCMP - iTunes compilation flag"
-msgstr "TCMP — iTunes derleme"
+msgstr "TCMP — iTunes derleme bayrağı"
 
 #: src/plugins/taglibmetadata/taglibmpegsupport.cpp:503
 msgctxt "@default|"
@@ -6351,7 +6351,7 @@ msgstr "TCOP — Telif hakkı iletisi"
 #: src/plugins/taglibmetadata/taglibmpegsupport.cpp:506
 msgctxt "@default|"
 msgid "TDEN - Encoding time"
-msgstr "TDEN — Sıkıştırma süresi"
+msgstr "TDEN — Kodlama zamanı"
 
 #: src/plugins/taglibmetadata/taglibmpegsupport.cpp:508
 msgctxt "@default|"
@@ -6371,7 +6371,7 @@ msgstr "TDOR — Özgün piyasaya çıkış zamanı"
 #: src/plugins/taglibmetadata/taglibmpegsupport.cpp:512
 msgctxt "@default|"
 msgid "TDRC - Recording time"
-msgstr "TDRC — Kayıt süresi"
+msgstr "TDRC — Kayıt zamanı"
 
 #: src/plugins/taglibmetadata/taglibmpegsupport.cpp:513
 msgctxt "@default|"
@@ -6386,7 +6386,7 @@ msgstr "TDTG — Künyeleme zamanı"
 #: src/plugins/taglibmetadata/taglibmpegsupport.cpp:515
 msgctxt "@default|"
 msgid "TENC - Encoded by"
-msgstr "TENC — Sıkıştıran"
+msgstr "TENC — Kodlayan"
 
 #: src/plugins/taglibmetadata/taglibmpegsupport.cpp:516
 msgctxt "@default|"
@@ -6421,12 +6421,12 @@ msgstr "TIT2 — Şarkı adı / İçerik açıklaması"
 #: src/plugins/taglibmetadata/taglibmpegsupport.cpp:524
 msgctxt "@default|"
 msgid "TIT3 - Subtitle/Description refinement"
-msgstr "TIT3 — Alt yazı / Açıklama iyileştirmesi"
+msgstr "TIT3 — Alt başlık / Açıklama iyileştirmesi"
 
 #: src/plugins/taglibmetadata/taglibmpegsupport.cpp:525
 msgctxt "@default|"
 msgid "TKEY - Initial key"
-msgstr "TKEY — İlk anahtar"
+msgstr "TKEY — Başlangıç tonu"
 
 #: src/plugins/taglibmetadata/taglibmpegsupport.cpp:527
 msgctxt "@default|"
@@ -6456,7 +6456,7 @@ msgstr "TMED — Ortam türü"
 #: src/plugins/taglibmetadata/taglibmpegsupport.cpp:533
 msgctxt "@default|"
 msgid "TMOO - Mood"
-msgstr "TMOO — Duruş"
+msgstr "TMOO — Ruh hâli"
 
 #: src/plugins/taglibmetadata/taglibmpegsupport.cpp:534
 msgctxt "@default|"
@@ -6491,7 +6491,7 @@ msgstr "TPE1 — Ana sanatçı(lar) / Söyleyen(ler)"
 #: src/plugins/taglibmetadata/taglibmpegsupport.cpp:540
 msgctxt "@default|"
 msgid "TPE2 - Band/orchestra/accompaniment"
-msgstr "TPE2 — Grup / Orkestra / Misafir Sanatçı"
+msgstr "TPE2 — Grup / Orkestra / Eşlik"
 
 #: src/plugins/taglibmetadata/taglibmpegsupport.cpp:541
 msgctxt "@default|"
@@ -6511,7 +6511,7 @@ msgstr "TPOS — Bir dizinin parçası"
 #: src/plugins/taglibmetadata/taglibmpegsupport.cpp:544
 msgctxt "@default|"
 msgid "TPRO - Produced notice"
-msgstr "TPRO — Üretilmiş uyarı"
+msgstr "TPRO — Yapım bildirimi"
 
 #: src/plugins/taglibmetadata/taglibmpegsupport.cpp:545
 msgctxt "@default|"
@@ -6521,7 +6521,7 @@ msgstr "TPUB — Yayımcı"
 #: src/plugins/taglibmetadata/taglibmpegsupport.cpp:546
 msgctxt "@default|"
 msgid "TRCK - Track number/Position in set"
-msgstr "TRCK — Dizinin Parça/Konum Numarası"
+msgstr "TRCK — Parça numarası / Dizideki konumu"
 
 #: src/plugins/taglibmetadata/taglibmpegsupport.cpp:547
 msgctxt "@default|"
@@ -6566,12 +6566,12 @@ msgstr "TSRC — ISRC (Uluslararası standart kayıt kodu)"
 #: src/plugins/taglibmetadata/taglibmpegsupport.cpp:555
 msgctxt "@default|"
 msgid "TSSE - Software/Hardware and settings used for encoding"
-msgstr "TSSE — Sıkıştırma için kullanılan yazılım / donanım ve ayarlar"
+msgstr "TSSE — Kodlama için kullanılan yazılım/donanım ve ayarlar"
 
 #: src/plugins/taglibmetadata/taglibmpegsupport.cpp:556
 msgctxt "@default|"
 msgid "TSST - Set subtitle"
-msgstr "TSST — Alt yazı ayarla"
+msgstr "TSST — Dizinin alt başlığı"
 
 #: src/plugins/taglibmetadata/taglibmpegsupport.cpp:557
 msgctxt "@default|"
@@ -6591,7 +6591,7 @@ msgstr "USER — Kullanım şartları"
 #: src/plugins/taglibmetadata/taglibmpegsupport.cpp:560
 msgctxt "@default|"
 msgid "USLT - Unsynchronized lyric/text transcription"
-msgstr "USLT — Senkronize edilmemiş söz çevrim yazısı"
+msgstr "USLT — Eşzamanlı olmayan şarkı sözü/metin çevriyazısı"
 
 #: src/plugins/taglibmetadata/taglibmpegsupport.cpp:561
 msgctxt "@default|"
@@ -6651,7 +6651,7 @@ msgstr "Kid3 Hakkında"
 #: src/qml/app/AboutDialog.qml:39
 msgctxt "AboutDialog|"
 msgid "Audio Tag Editor"
-msgstr "Künye Düzenleyicisi"
+msgstr "Ses Künyesi Düzenleyicisi"
 
 #: src/qml/app/AboutDialog.qml:44
 msgctxt "AboutDialog|"
@@ -6668,7 +6668,7 @@ msgstr ""
 #: src/qml/app/BatchImportPage.qml:32
 msgctxt "BatchImportPage|"
 msgid "Automatic Import"
-msgstr "Kendiliğinden İçe Aktar"
+msgstr "Otomatik İçe Aktar"
 
 #: src/qml/app/BatchImportPage.qml:40
 msgctxt "BatchImportPage|"
@@ -6678,7 +6678,7 @@ msgstr "Klasör Okunuyor"
 #: src/qml/app/BatchImportPage.qml:43
 msgctxt "BatchImportPage|"
 msgid "Started"
-msgstr "Başlamış"
+msgstr "Başlatıldı"
 
 #: src/qml/app/BatchImportPage.qml:46
 msgctxt "BatchImportPage|"
@@ -6788,7 +6788,7 @@ msgstr "Süzgeç"
 #: src/qml/app/FilterPage.qml:39
 msgctxt "FilterPage|"
 msgid "Started"
-msgstr "Başlamış"
+msgstr "Başlatıldı"
 
 #: src/qml/app/FilterPage.qml:57
 msgctxt "FilterPage|"
@@ -6823,7 +6823,7 @@ msgstr "Uyarı"
 #: src/qml/app/FrameEditDialog.qml:118
 msgctxt "FrameEditDialog|"
 msgid "File already exists. Overwrite?"
-msgstr "Zaten adında bir dosya var. Üzerine yaz?"
+msgstr "Dosya hâlihazırda var. Üzerine yazılsın mı?"
 
 #: src/qml/app/FrameEditDialog.qml:129 src/qml/app/FrameEditDialog.qml:215
 #: src/qml/app/FrameEditDialog.qml:270
@@ -6845,7 +6845,7 @@ msgstr "Çerçeve Ekle"
 #: src/qml/app/FrameSelectDialog.qml:47
 msgctxt "FrameSelectDialog|"
 msgid "Select the frame ID"
-msgstr "Çerçeve numarasını seç"
+msgstr "Çerçeve Kimliği Seç"
 
 #: src/qml/app/ImportProfilesEditPage.qml:34
 msgctxt "ImportProfilesEditPage|"
@@ -6873,7 +6873,7 @@ msgstr "Standart Künyeler"
 #: src/qml/app/ImportProfilesEditPage.qml:156
 msgctxt "ImportProfilesEditPage|"
 msgid "Additional Tags"
-msgstr "Ek Özellikler"
+msgstr "Ek Künyeler"
 
 #: src/qml/app/ImportProfilesEditPage.qml:77
 #: src/qml/app/ImportProfilesEditPage.qml:161
@@ -6976,7 +6976,7 @@ msgstr "Klasörü Yeniden Adlandır"
 #: src/qml/app/MainPage.qml:211
 msgctxt "MainPage|"
 msgid "Number Tracks"
-msgstr "Parça Numaraları"
+msgstr "Parçaları Numaralandır"
 
 #: src/qml/app/MainPage.qml:220
 msgctxt "MainPage|"
@@ -6986,27 +6986,27 @@ msgstr "Süzgeç"
 #: src/qml/app/MainPage.qml:229
 msgctxt "MainPage|"
 msgid "Apply Filename Format"
-msgstr "Dosya Adı Yapısını Uygula"
+msgstr "Dosya Adı Biçimini Uygula"
 
 #: src/qml/app/MainPage.qml:233
 msgctxt "MainPage|"
 msgid "Apply Tag Format"
-msgstr "Künye Çerçevesini Uygula"
+msgstr "Künye Biçimini Uygula"
 
 #: src/qml/app/MainPage.qml:237
 msgctxt "MainPage|"
 msgid "Apply Text Encoding"
-msgstr "Karakter Kodlaması Uygula"
+msgstr "Metin Kodlamasını Uygula"
 
 #: src/qml/app/MainPage.qml:241
 msgctxt "MainPage|"
 msgid "Convert ID3v2.3 to ID3v2.4"
-msgstr "ID3v2.3 dönüştürmek için ID3v2.4"
+msgstr "ID3v2.3’ü ID3v2.4’e Dönüştür"
 
 #: src/qml/app/MainPage.qml:245
 msgctxt "MainPage|"
 msgid "Convert ID3v2.4 to ID3v2.3"
-msgstr "ID3v2.4 dönüştürmek için ID3v2.3"
+msgstr "ID3v2.4’ü ID3v2.3’e Dönüştür"
 
 #: src/qml/app/MainPage.qml:249
 msgctxt "MainPage|"
@@ -7172,12 +7172,12 @@ msgstr "Kısaltılmış alanları imle"
 #: src/qml/app/SettingsPage.qml:53
 msgctxt "SettingsPage|"
 msgid "ID3v1 text encoding"
-msgstr "ID3v1 karakter Kodlaması"
+msgstr "ID3v1 metin kodlaması"
 
 #: src/qml/app/SettingsPage.qml:59
 msgctxt "SettingsPage|"
 msgid "ID3v2 text encoding"
-msgstr "ID3v2 karakter Kodlaması"
+msgstr "ID3v2 metin kodlaması"
 
 #: src/qml/app/SettingsPage.qml:65
 msgctxt "SettingsPage|"
@@ -7192,7 +7192,7 @@ msgstr "Türü, sayısal dizge yerine metin olarak göster"
 #: src/qml/app/SettingsPage.qml:75
 msgctxt "SettingsPage|"
 msgid "WAV files with lowercase id3 chunk"
-msgstr "Küçük id3 parça ile WAV dosyalarını"
+msgstr "Küçük harfli id3 parçalı WAV dosyaları"
 
 #: src/qml/app/SettingsPage.qml:80
 msgctxt "SettingsPage|"
@@ -7202,7 +7202,7 @@ msgstr "Standart ihlallerini imle"
 #: src/qml/app/SettingsPage.qml:85
 msgctxt "SettingsPage|"
 msgid "Version used for new ID3v2 tags"
-msgstr "Yeni künyeler için kullanılan sürüm"
+msgstr "Yeni ID3v2 künyeleri için kullanılan sürüm"
 
 #: src/qml/app/SettingsPage.qml:91
 msgctxt "SettingsPage|"
@@ -7252,17 +7252,17 @@ msgstr "Harf biçimi dönüştürmesi"
 #: src/qml/app/SettingsPage.qml:153 src/qml/app/SettingsPage.qml:254
 msgctxt "SettingsPage|"
 msgid "Locale"
-msgstr "Dil"
+msgstr "Yerel Ayar"
 
 #: src/qml/app/SettingsPage.qml:164 src/qml/app/SettingsPage.qml:265
 msgctxt "SettingsPage|"
 msgid "String replacement"
-msgstr "Değiştirme dizgesi"
+msgstr "Dizge değiştirme"
 
 #: src/qml/app/SettingsPage.qml:168 src/qml/app/SettingsPage.qml:269
 msgctxt "SettingsPage|"
 msgid "String Replacement"
-msgstr "Değiştirme Dizgesi"
+msgstr "Dizge Değiştirme"
 
 #: src/qml/app/SettingsPage.qml:179
 msgctxt "SettingsPage|"
@@ -7277,7 +7277,7 @@ msgstr "Özel Çerçeveler"
 #: src/qml/app/SettingsPage.qml:194
 msgctxt "SettingsPage|"
 msgid "Quick access frames"
-msgstr "Hızlı erişim çerçeveleri"
+msgstr "Tez erişim çerçeveleri"
 
 #: src/qml/app/SettingsPage.qml:213
 msgctxt "SettingsPage|"
@@ -7287,7 +7287,7 @@ msgstr "Son açılan dosyaları yükle"
 #: src/qml/app/SettingsPage.qml:218
 msgctxt "SettingsPage|"
 msgid "Preserve file timestamp"
-msgstr "Dosya timestamp değerini sakla"
+msgstr "Dosyanın zaman damgasını koru"
 
 #: src/qml/app/SettingsPage.qml:223
 msgctxt "SettingsPage|"
@@ -7297,17 +7297,17 @@ msgstr "Değişiklikleri imle"
 #: src/qml/app/SettingsPage.qml:228
 msgctxt "SettingsPage|"
 msgid "Automatically apply format"
-msgstr "Otomatik biçimini uygula"
+msgstr "Biçimi kendiliğinden uygula"
 
 #: src/qml/app/SettingsPage.qml:233
 msgctxt "SettingsPage|"
 msgid "Use for playlist and folder names"
-msgstr "Çalma listesi ve klasör adı için kullan"
+msgstr "Çalma listesi ve klasör adları için kullan"
 
 #: src/qml/app/SettingsPage.qml:238
 msgctxt "SettingsPage|"
 msgid "Use maximum length"
-msgstr "En büyük uzunluk kullanın"
+msgstr "En büyük uzunluğu kullan"
 
 #: src/qml/app/SettingsPage.qml:243
 msgctxt "SettingsPage|"
@@ -7322,12 +7322,12 @@ msgstr "Albüm kapağı için dosya adı"
 #: src/qml/app/SettingsPage.qml:285
 msgctxt "SettingsPage|"
 msgid "Playlist text encoding"
-msgstr "Çalma listesi karakter kodlaması"
+msgstr "Çalma listesi metin kodlaması"
 
 #: src/qml/app/SettingsPage.qml:291
 msgctxt "SettingsPage|"
 msgid "To filename format"
-msgstr "Dosya adı için biçimi"
+msgstr "Dosya adı biçimine"
 
 #: src/qml/app/SettingsPage.qml:301
 msgctxt "SettingsPage|"
@@ -7337,12 +7337,12 @@ msgstr "Künyeden Dosya Adı"
 #: src/qml/app/SettingsPage.qml:316
 msgctxt "SettingsPage|"
 msgid "From filename format"
-msgstr "Dosya adı Biçimi"
+msgstr "Dosya adı biçiminden"
 
 #: src/qml/app/SettingsPage.qml:326
 msgctxt "SettingsPage|"
 msgid "Tag from Filename"
-msgstr "Künye Dosya Adından"
+msgstr "Dosya Adından Künye"
 
 #: src/qml/app/SettingsPage.qml:410
 msgctxt "SettingsPage|"
@@ -7362,7 +7362,7 @@ msgstr "Tema"
 #: src/qml/app/SettingsPage.qml:440
 msgctxt "SettingsPage|"
 msgid "Quick Access Frames"
-msgstr "Hızlı Erişim Çerçeveleri"
+msgstr "Tez Erişim Çerçeveleri"
 
 #: src/qml/app/StringListEditPage.qml:85
 msgctxt "StringListEditPage|"

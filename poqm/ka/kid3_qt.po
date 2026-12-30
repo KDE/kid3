@@ -3862,17 +3862,17 @@ msgstr "Escape-ი HTML-სთვის"
 #: src/core/tags/trackdata.cpp:297
 msgctxt "@default|"
 msgid "Strip control characters"
-msgstr ""
+msgstr "საკონტროლო სიმბოლოების მოცილება"
 
 #: src/core/tags/trackdata.cpp:302
 msgctxt "@default|"
 msgid "Wrap escaped in double quotes"
-msgstr ""
+msgstr "სპეციალური სიმბოლოების ჩასმა ორმაგ ბრჭყალებში"
 
 #: src/core/tags/trackdata.cpp:307
 msgctxt "@default|"
 msgid "Wrap escaped in CDATA"
-msgstr ""
+msgstr "სპეციალური სიმბოლოების ჩასმა CDATA-ში"
 
 #: src/gui/dialogs/batchimportdialog.cpp:169
 msgctxt "BatchImportDialog|"

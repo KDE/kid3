@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: kid3_qt\n"
 "Report-Msgid-Bugs-To: http://sourceforge.net/p/kid3/bugs/\n"
 "POT-Creation-Date: 2019-12-14 08:42+0100\n"
-"PO-Revision-Date: 2026-11-28 12:37+0200\n"
+"PO-Revision-Date: 2026-12-29 13:58+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -3870,17 +3870,17 @@ msgstr "Екранувати для HTML"
 #: src/core/tags/trackdata.cpp:297
 msgctxt "@default|"
 msgid "Strip control characters"
-msgstr ""
+msgstr "Вилучити керівні символи"
 
 #: src/core/tags/trackdata.cpp:302
 msgctxt "@default|"
 msgid "Wrap escaped in double quotes"
-msgstr ""
+msgstr "Взяти екрановане у подвійні лапки"
 
 #: src/core/tags/trackdata.cpp:307
 msgctxt "@default|"
 msgid "Wrap escaped in CDATA"
-msgstr ""
+msgstr "Взяти екрановане у CDATA"
 
 #: src/gui/dialogs/batchimportdialog.cpp:169
 msgctxt "BatchImportDialog|"
