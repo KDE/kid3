@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kid3\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-12-23 10:45+0200\n"
+"PO-Revision-Date: 2026-12-29 13:04+0200\n"
 "Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
@@ -3866,17 +3866,17 @@ msgstr "HTML atsoļa secības"
 #: src/core/tags/trackdata.cpp:297
 msgctxt "@default|"
 msgid "Strip control characters"
-msgstr ""
+msgstr "Izņemt vadības rakstzīmes"
 
 #: src/core/tags/trackdata.cpp:302
 msgctxt "@default|"
 msgid "Wrap escaped in double quotes"
-msgstr ""
+msgstr "Ietvert dubultpēdiņās, lietojot atsoļa secības"
 
 #: src/core/tags/trackdata.cpp:307
 msgctxt "@default|"
 msgid "Wrap escaped in CDATA"
-msgstr ""
+msgstr "Ietvert CDATA, lietojot atsoļa secības"
 
 #: src/gui/dialogs/batchimportdialog.cpp:169
 msgctxt "BatchImportDialog|"
