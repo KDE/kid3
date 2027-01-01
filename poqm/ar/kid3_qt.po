@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2026-12-03 09:16+0400\n"
+"PO-Revision-Date: 2026-12-31 10:20+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
 "Language: ar\n"
@@ -3861,17 +3861,17 @@ msgstr "تهريب لأجل HTML"
 #: src/core/tags/trackdata.cpp:297
 msgctxt "@default|"
 msgid "Strip control characters"
-msgstr ""
+msgstr "أزل محارف التحكم"
 
 #: src/core/tags/trackdata.cpp:302
 msgctxt "@default|"
 msgid "Wrap escaped in double quotes"
-msgstr ""
+msgstr "ضع المحارف المهرّبة بين علامتي تنصيص مزدوجتين"
 
 #: src/core/tags/trackdata.cpp:307
 msgctxt "@default|"
 msgid "Wrap escaped in CDATA"
-msgstr ""
+msgstr "ضع المحارف المهرّبة داخل CDATA"
 
 #: src/gui/dialogs/batchimportdialog.cpp:169
 msgctxt "BatchImportDialog|"
