@@ -391,6 +391,7 @@
         <p xml:lang="zh-TW">改善</p>
         <ul>
           <li>Native system file dialogs are also used by default on Linux and can be configured in the KDE variant's file settings tab. This allows Flatpak users to access files and folders outside ~/Downloads and ~/Music.</li>
+          <li xml:lang="ar">تُستخدم مربعات حوار ملفات النظام الأصلية أيضًا مبدئيًا على لينكس، ويمكن ضبطها في تبويب إعدادات الملفات في نسخة كيدي. يتيح ذلك لمستخدمي Flatpak الوصول إلى الملفات والمجلدات خارج ~/Downloads و~/Music.</li>
           <li xml:lang="ca">Els diàlegs de fitxers natius del sistema també s'utilitzen de manera predeterminada en el Linux i es poden configurar a la pestanya de configuració de fitxers de la variant KDE. Això permet als usuaris de Flatpak accedir a fitxers i carpetes fora de ~/Baixades i ~/Música.</li>
           <li xml:lang="cs">V systému Linux se ve výchozím nastavení rovněž používají nativní systémové dialogy pro práci se soubory, které lze nakonfigurovat na kartě „Nastavení souborů“ v nastavení varianty KDE. To umožňuje uživatelům Flatpaku přistupovat k souborům a složkám mimo adresáře ~/Downloads a ~/Music.</li>
           <li xml:lang="it">Su Linux vengono utilizzate per impostazione predefinita anche le finestre di dialogo native del sistema per i file; queste possono essere configurate nella scheda delle impostazioni dei file, presente nella variante KDE. Ciò consente agli utenti Flatpak di accedere a file e cartelle al di fuori di ~/Scaricamenti e ~/Musica.</li>
@@ -401,6 +402,7 @@
           <li xml:lang="tr">Yerel sistem dosya iletişim kutuları Linux’ta da varsayılan olarak kullanılır ve KDE sürümünün dosya ayarları sekmesinde yapılandırılabilir. Bu, Flatpak kullanıcılarının ~/Downloads ve ~/Music dışındaki dosya ve klasörlere erişmesine izin verir.</li>
           <li xml:lang="uk">У Linux також типово буде використано загальносистемні діалогові вікна для роботи з файлами; їх можна налаштувати на вкладці параметрів файлів у версії для KDE. Це надає змогу користувачам Flatpak отримувати доступ до файлів і тек за межами каталогів ~/Завантаження та ~/Музика.</li>
           <li>Support native AIFF tags, RIFF DISP chunks and more ID3v1 text encodings with TagLib 2.3.3.</li>
+          <li xml:lang="ar">دعم وسوم AIFF الأصلية وقطع RIFF DISP والمزيد من ترميزات نص ID3v1 مع TagLib 2.3.3.</li>
           <li xml:lang="ca">Permet etiquetes AIFF natives, fragments DISP RIFF i més codificacions de text ID3v1 amb la TagLib 2.3.3.</li>
           <li xml:lang="cs">TagLib 2.3.3 podporuje nativní značky AIFF, bloky RIFF DISP a další textová kódování ID3v1.</li>
           <li xml:lang="it">Supporto per tag AIFF nativi, frammenti RIFF DISP e ulteriori codifiche di testo ID3v1, grazie a TagLib 2.3.3.</li>
@@ -411,6 +413,7 @@
           <li xml:lang="tr">TagLib 2.3.3 ile yerel AIFF etiketleri, RIFF DISP parçaları ve daha çok ID3v1 metin kodlaması desteği.</li>
           <li xml:lang="uk">Підтримка власних міток AIFF, блоків RIFF DISP, а також додаткових текстових кодувань ID3v1 у TagLib 2.3.3.</li>
           <li>Improve accessibility, especially with VoiceOver on macOS.</li>
+          <li xml:lang="ar">تحسين إمكانية الوصول، خاصةً مع VoiceOver على macOS.</li>
           <li xml:lang="ca">Millora l'accessibilitat, especialment amb el VoiceOver en el macOS.</li>
           <li xml:lang="cs">Vylepšená přístupnost, zejména při použití funkce VoiceOver v systému macOS.</li>
           <li xml:lang="it">Migliora l'accessibilità, in particolare con VoiceOver su macOS.</li>
@@ -452,6 +455,7 @@
         <p xml:lang="zh-TW">修正</p>
         <ul>
           <li>Correctly reset the playlist of the audio player when a new folder is loaded, and release file handles when the stop button is clicked.</li>
+          <li xml:lang="ar">إعادة ضبط قائمة تشغيل مشغّل الصوت بشكل صحيح عند تحميل مجلد جديد، وتحرير مقابض الملفات عند النقر على زر الإيقاف.</li>
           <li xml:lang="ca">Restableix correctament la llista de reproducció del reproductor d'àudio quan es carrega una carpeta nova i allibera les manetes del fitxer quan es fa clic al botó d'aturada.</li>
           <li xml:lang="cs">Při načtení nové složky se nyní správně obnoví seznam skladeb v přehrávači a po kliknutí na tlačítko Zastavit se uvolní popisovače souborů.</li>
           <li xml:lang="it">Ripristina correttamente la scaletta del lettore audio quando viene caricata una nuova cartella e rilascia gli handle dei file quando viene premuto il pulsante di stop.</li>
@@ -462,6 +466,7 @@
           <li xml:lang="tr">Yeni bir klasör yüklendiğinde sesçaların çalma listesi doğru biçimde sıfırlanır ve durdur düğmesine tıklandığında dosya tutamaçları serbest bırakılır.</li>
           <li xml:lang="uk">Реалізоване правильне скидання списку відтворення звукового програвача під час завантаження нової теки та звільнення дескрипторів файлів, коли натискають кнопку зупинки.</li>
           <li>Escape metadata values in exported files.</li>
+          <li xml:lang="ar">تهريب قيم البيانات الوصفية في الملفات المصدّرة.</li>
           <li xml:lang="ca">Escapa els valors de les metadades en els fitxers exportats.</li>
           <li xml:lang="cs">Únikové hodnoty metadat v exportovaných souborech.</li>
           <li xml:lang="it">Esegue l'escape dei valori dei metadati nei file esportati.</li>
@@ -472,6 +477,7 @@
           <li xml:lang="tr">Dışa aktarılan dosyalarda üst veri değerleri kaçırılır.</li>
           <li xml:lang="uk">Реалізовано екранування значень метаданих в експортованих файлах.</li>
           <li>Fix crash by invalid iterator when deleting MP4 items.</li>
+          <li xml:lang="ar">إصلاح الانهيار الناتج عن مُكرِّر غير صالح عند حذف عناصر MP4.</li>
           <li xml:lang="ca">Corregeix una fallada d'iterador no vàlid en suprimir elements MP4.</li>
           <li xml:lang="cs">Opravena chyba způsobená neplatným iterátorem při mazání položek MP4.</li>
           <li xml:lang="it">Risolto un arresto anomalo causato da un iteratore non valido durante l'eliminazione di elementi MP4.</li>
@@ -482,6 +488,7 @@
           <li xml:lang="tr">MP4 ögeleri silinirken geçersiz yineleyiciden kaynaklanan çökme düzeltildi.</li>
           <li xml:lang="uk">Усунено аварійне завершення роботи за некоректним ітератором при вилученні записів MP4.</li>
           <li>macOS: Fix duplicate or missing file list entries when using the Finder's "Open with" action with file names having non-ASCII characters.</li>
+          <li xml:lang="ar">macOS: إصلاح تكرار أو فقدان مدخلات قائمة الملفات عند استخدام إجراء «فتح باستخدام» في Finder مع أسماء ملفات تحتوي على محارف غير ASCII.</li>
           <li xml:lang="ca">macOS: corregeix les entrades duplicades o que manquen a la llista de fitxers quan s'utilitza l'acció «Obre amb» del Finder amb noms de fitxers que tenen caràcters no ASCII.</li>
           <li xml:lang="cs">macOS: Opravena chyba, kvůli které se při použití akce "Otevřít v" ve Finderu u souborů s názvy obsahujícími znaky mimo znakovou sadu ASCII objevovaly duplicitní nebo chybějící položky v seznamu souborů.</li>
           <li xml:lang="it">macOS: risolto il problema per cui, utilizzando l'azione «Apri con» del Finder, nell'elenco dei file apparivano voci duplicate o mancanti qualora i nomi dei file contenessero caratteri non ASCII.</li>
