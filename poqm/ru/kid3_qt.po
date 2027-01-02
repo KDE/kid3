@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: kid3_qt\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2019-12-14 08:42+0100\n"
-"PO-Revision-Date: 2026-11-28 15:10+0200\n"
+"PO-Revision-Date: 2026-12-29 07:54+0200\n"
 "Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
 "Language: ru\n"
@@ -3876,17 +3876,17 @@ msgstr "Экранирование для HTML"
 #: src/core/tags/trackdata.cpp:297
 msgctxt "@default|"
 msgid "Strip control characters"
-msgstr ""
+msgstr "Удаление управляющих символов"
 
 #: src/core/tags/trackdata.cpp:302
 msgctxt "@default|"
 msgid "Wrap escaped in double quotes"
-msgstr ""
+msgstr "Экранирование и заключение в двойные кавычки"
 
 #: src/core/tags/trackdata.cpp:307
 msgctxt "@default|"
 msgid "Wrap escaped in CDATA"
-msgstr ""
+msgstr "Экранирование и заключение в CDATA"
 
 #: src/gui/dialogs/batchimportdialog.cpp:169
 msgctxt "BatchImportDialog|"
