@@ -42,6 +42,9 @@
 #include <QStringList>
 #include <QTableView>
 #include <QTimer>
+#include <qpa/qplatformaccessibility.h>
+#include <qpa/qplatformintegration.h>
+#include <private/qguiapplication_p.h>
 
 namespace {
 
@@ -224,11 +227,56 @@ private:
 
 }
 
+namespace {
+
+QAccessible::UpdateHandler previousUpdateHandler = nullptr;
+
+/**
+ * Accessibility update handler working around a crash in the Cocoa plugin.
+ *
+ * When the layout of a tree view changes (e.g. when the file system model
+ * is sorted), QAccessibleTable::modelChange() deletes the cached cell
+ * interfaces, and QAccessibleCache::deleteInterface() sends an ObjectDestroyed
+ * event for each of them. QCocoaAccessibility::notifyAccessibilityUpdate()
+ * creates a new QMacAccessibilityElement for a cell without one, although
+ * the event is ignored afterwards. The element initialization then accesses
+ * the row with the index QAccessibleTableCell::rowIndex(), which is -1 for
+ * a tree item which is not in the (not yet updated) view items, causing an
+ * uncaught NSRangeException (Qt 6.12.1). As the Cocoa plugin does not use
+ * ObjectDestroyed events, they are not forwarded for table cells.
+ * @param event accessibility event
+ */
+void filterAccessibilityUpdate(QAccessibleEvent* event)
+{
+  if (event->type() == QAccessible::ObjectDestroyed) {
+    if (QAccessibleInterface* iface = event->accessibleInterface();
+        iface && iface->tableCellInterface()) {
+      return;
+    }
+  }
+  if (previousUpdateHandler) {
+    previousUpdateHandler(event);
+  } else if (QPlatformIntegration* integration =
+             QGuiApplicationPrivate::platformIntegration()) {
+    if (QPlatformAccessibility* accessibility = integration->accessibility()) {
+      accessibility->notifyAccessibilityUpdate(event);
+    }
+  }
+}
+
+}
+
 void AccessibilityHelper::setupItemView(QAbstractItemView* view)
 {
   if (!view)
     return;
   QAccessible::installFactory(viewportAccessibleFactory);
+  static bool updateHandlerInstalled = false;
+  if (!updateHandlerInstalled) {
+    previousUpdateHandler =
+        QAccessible::installUpdateHandler(filterAccessibilityUpdate);
+    updateHandlerInstalled = true;
+  }
   // Replace the connections of a previous call, e.g. for a new selection model.
   const QString contextName = QLatin1String("kid3AccessibilityAnnouncer");
   while (QObject* old = view->findChild<QObject*>(

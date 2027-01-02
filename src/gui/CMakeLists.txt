@@ -124,6 +124,11 @@ target_include_directories(kid3-gui PRIVATE widgets PUBLIC dialogs forms)
 target_compile_definitions(kid3-gui PRIVATE KID3_BUILD_GUI_LIB)
 
 target_link_libraries(kid3-gui kid3-core Qt${QT_VERSION_MAJOR}::Widgets)
+if(APPLE AND QT_VERSION VERSION_GREATER_EQUAL 6.8)
+  # Private API used in forms/accessibilityhelper.cpp
+  find_package(Qt${QT_VERSION_MAJOR} COMPONENTS GuiPrivate REQUIRED)
+  target_link_libraries(kid3-gui Qt${QT_VERSION_MAJOR}::GuiPrivate)
+endif()
 if(HAVE_QTMULTIMEDIA)
   target_link_libraries(kid3-gui Qt${QT_VERSION_MAJOR}::Multimedia)
 endif()
