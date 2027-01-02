@@ -1,0 +1,404 @@
+# SPDX-FileCopyrightText: 2027 Urs Fleisch <ufleisch at users.sourceforge.net>
+# SPDX-License-Identifier: CC0-1.0
+
+# GitHub counterpart of .gitlab-ci.yml and .kid3-cd.yml.
+#
+# The "ubuntu" job builds and tests Kid3 with the distribution packages given
+# in deb/control and runs on every push and pull request (and on request).
+#
+# The package jobs (kid3_linux_amd64, kid3_windows_amd64, kid3_macos_arm64,
+# kid3_macos_amd64) use build.sh like the jobs in .kid3-cd.yml and only run
+# when requested via "Run workflow" (workflow_dispatch) in the Actions tab,
+# or with e.g. "gh workflow run build.yml -f macos_arm64=true".
+# Unlike on the KDE infrastructure, the macOS packages are not signed with a
+# Developer ID and not notarized, they only carry an ad-hoc signature
+# (see macosx/mac-codesign.cmake).
+# The Android packages keep the application ID net.sourceforge.kid3 (the KDE
+# CI changes it to org.kde.kid3 for KDE's signing configuration). They are
+# signed if the repository secrets ANDROID_KEYSTORE_BASE64 (base64 encoded
+# keystore with the key alias ufleisch_android), ANDROID_KEYSTORE_STORE_PASS
+# and optionally ANDROID_KEYSTORE_KEY_PASS are set, otherwise they are
+# unsigned and have to be signed with apksigner before they can be installed.
+
+name: Build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      ubuntu:
+        description: "Build and test with Ubuntu packages (always done on push and pull request)"
+        type: boolean
+        default: false
+      linux_amd64:
+        description: "Build kid3-linux-amd64.tgz"
+        type: boolean
+        default: false
+      windows_amd64:
+        description: "Build kid3-windows-amd64.zip"
+        type: boolean
+        default: false
+      macos_arm64:
+        description: "Build kid3-macos-arm64.dmg"
+        type: boolean
+        default: false
+      macos_amd64:
+        description: "Build kid3-macos-x86_64.dmg"
+        type: boolean
+        default: false
+      android_armv7:
+        description: "Build kid3-android-armv7.apk"
+        type: boolean
+        default: false
+      android_arm64_v8a:
+        description: "Build kid3-android-arm64_v8a.apk"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' }}
+
+env:
+  # Some libraries built by build.sh declare cmake_minimum_required() < 3.5,
+  # which is rejected by CMake 4 unless this is set.
+  CMAKE_POLICY_VERSION_MINIMUM: "3.5"
+  LANG: en_US.UTF-8
+
+jobs:
+  ubuntu:
+    if: github.event_name != 'workflow_dispatch' || inputs.ubuntu
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build dependencies from deb/control
+        run: |
+          # Take Build-Depends from deb/control (without debhelper, which is
+          # only needed to build the Debian package) and let apt resolve the
+          # alternatives, so that the Qt 6/KF6 packages are used if available.
+          deps=$(awk '
+            /^Build-Depends:/ { f = 1; sub(/^Build-Depends:/, "") }
+            f && /^[A-Za-z-]+:/ { f = 0 }
+            f' deb/control | tr -d '\n' | sed -E 's/debhelper[^,]*,//')
+          echo "Build-Depends: $deps"
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ninja-build qt6-l10n-tools
+          sudo apt-get satisfy -y --no-install-recommends "$deps"
+
+      - name: Configure
+        run: >
+          cmake -S . -B build -G Ninja
+          -DBUILD_WITH_QT6=ON
+          -DWITH_FFMPEG=ON
+          -DBUILD_TESTING=ON
+          -DWITH_APPS="Qt;CLI;KDE;Test"
+
+      - name: Build
+        run: ninja -C build
+
+      - name: Test
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: ninja -C build check
+
+  kid3_linux_amd64:
+    if: github.event_name == 'workflow_dispatch' && inputs.linux_amd64
+    # Use the oldest available runner so that the package works with as many
+    # distributions as possible.
+    runs-on: ubuntu-22.04
+    timeout-minutes: 180
+    env:
+      KID3_CI_PLATFORM: linux
+      KID3_CI_SRC_PKG: "*.tgz"
+      KID3_CI_DST_PKG: kid3-linux-amd64.tgz
+      COMPILER: gcc-self-contained
+      QTPREFIX: ${{ github.workspace }}/build-linux/qt-6.5.3/6.5.3/gcc_64
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: kid3
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential cmake ninja-build pkg-config nasm chrpath patchelf \
+            libarchive-tools p7zip-full bzip2 xz-utils wget perl python3 \
+            autoconf automake libtool xsltproc docbook-xsl \
+            libgl1-mesa-dev libegl1-mesa-dev libvulkan-dev libxkbcommon-dev \
+            libxkbcommon-x11-0 libfontconfig1 libfreetype6 libpng16-16 \
+            libdbus-1-3 libglib2.0-0 libpulse0 libsndfile1 libunwind8 \
+            libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 \
+            libxcb-randr0 libxcb-render-util0 libxcb-shape0 libxcb-xinerama0 \
+            libxcb-xkb1 libgstreamer1.0-0 libgstreamer-plugins-base1.0-0 \
+            libgstreamer-gl1.0-0 \
+            libgudev-1.0-0 liborc-0.4-0
+
+      - name: Cache downloaded sources and built libraries
+        uses: actions/cache@v4
+        with:
+          path: |
+            build-${{ env.KID3_CI_PLATFORM }}/source
+            build-${{ env.KID3_CI_PLATFORM }}/bin
+          key: ${{ env.KID3_CI_PLATFORM }}-${{ hashFiles('kid3/build.sh') }}
+
+      - name: Build
+        run: |
+          mkdir -p build-${KID3_CI_PLATFORM}
+          rm -f build-${KID3_CI_PLATFORM}/kid3/${KID3_CI_SRC_PKG}
+          (cd build-${KID3_CI_PLATFORM} && ../kid3/build.sh)
+          mkdir -p .kde-ci-packages
+          cp -vf build-${KID3_CI_PLATFORM}/kid3/${KID3_CI_SRC_PKG} .kde-ci-packages/${KID3_CI_DST_PKG}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.KID3_CI_DST_PKG }}
+          path: .kde-ci-packages/${{ env.KID3_CI_DST_PKG }}
+          if-no-files-found: error
+          retention-days: 3
+
+  kid3_windows_amd64:
+    if: github.event_name == 'workflow_dispatch' && inputs.windows_amd64
+    runs-on: windows-latest
+    timeout-minutes: 180
+    env:
+      KID3_CI_PLATFORM: windows
+      KID3_CI_SRC_PKG: "*.zip"
+      KID3_CI_DST_PKG: kid3-windows-amd64.zip
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      # build.sh and the patches it applies need LF line endings.
+      - name: Disable CRLF conversion
+        shell: pwsh
+        run: git config --global core.autocrlf false
+
+      - uses: actions/checkout@v4
+        with:
+          path: kid3
+
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          update: false
+          install: >-
+            git patch autoconf automake make docbook-xsl mingw-w64-x86_64-make
+            mingw-w64-x86_64-ninja mingw-w64-x86_64-nasm mingw-w64-x86_64-libtool
+            mingw-w64-x86_64-libxslt mingw-w64-x86_64-cmake p7zip perl
+
+      - name: Cache downloaded sources and built libraries
+        uses: actions/cache@v4
+        with:
+          path: |
+            build-${{ env.KID3_CI_PLATFORM }}/source
+            build-${{ env.KID3_CI_PLATFORM }}/bin
+          key: ${{ env.KID3_CI_PLATFORM }}-${{ hashFiles('kid3/build.sh') }}
+
+      - name: Build
+        run: |
+          mkdir -p build-${KID3_CI_PLATFORM}
+          rm -f build-${KID3_CI_PLATFORM}/kid3/${KID3_CI_SRC_PKG}
+          cd build-${KID3_CI_PLATFORM}
+          ../kid3/build.sh getqt
+          PATH=$(pwd)/qt-6.5.3/Tools/mingw1120_64/bin:$(pwd)/qt-6.5.3/Tools/mingw1120_64/opt/bin:$(pwd)/qt-6.5.3/6.5.3/mingw_64/bin:$PATH
+          QTPREFIX=$(pwd)/qt-6.5.3/6.5.3/mingw_64 ../kid3/build.sh
+          cd ..
+          mkdir -p .kde-ci-packages
+          cp -vf build-${KID3_CI_PLATFORM}/kid3/${KID3_CI_SRC_PKG} .kde-ci-packages/${KID3_CI_DST_PKG}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.KID3_CI_DST_PKG }}
+          path: .kde-ci-packages/${{ env.KID3_CI_DST_PKG }}
+          if-no-files-found: error
+          retention-days: 3
+
+  kid3_macos_arm64:
+    if: github.event_name == 'workflow_dispatch' && inputs.macos_arm64
+    runs-on: macos-latest
+    timeout-minutes: 180
+    env:
+      ARCH: arm64
+      KID3_CI_PLATFORM: macos-arm64
+      KID3_CI_SRC_PKG: "*.dmg"
+      KID3_CI_DST_PKG: kid3-macos-arm64.dmg
+      KID3_HOMEBREW_PKGS: "cmake ninja autoconf automake libtool xz nasm docbook-xsl p7zip"
+      QTPREFIX: ${{ github.workspace }}/build-macos-arm64/qt-6.12.1/6.12.1/macos
+    steps: &macos_steps
+      - uses: actions/checkout@v4
+        with:
+          path: kid3
+
+      - name: Cache downloaded sources and built libraries
+        uses: actions/cache@v4
+        with:
+          path: |
+            build-${{ env.KID3_CI_PLATFORM }}/source
+            build-${{ env.KID3_CI_PLATFORM }}/bin
+          key: ${{ env.KID3_CI_PLATFORM }}-${{ hashFiles('kid3/build.sh') }}
+
+      - name: Build
+        run: |
+          mkdir -p build-${KID3_CI_PLATFORM}
+          rm -f build-${KID3_CI_PLATFORM}/kid3/${KID3_CI_SRC_PKG}
+          (cd build-${KID3_CI_PLATFORM} && ../kid3/build.sh)
+          mkdir -p .kde-ci-packages
+          cp -vf build-${KID3_CI_PLATFORM}/kid3/${KID3_CI_SRC_PKG} .kde-ci-packages/${KID3_CI_DST_PKG}
+
+      - name: Show signature
+        run: |
+          hdiutil attach -nobrowse -readonly -mountpoint dmg .kde-ci-packages/${KID3_CI_DST_PKG}
+          codesign --display --verbose=2 dmg/kid3.app || true
+          hdiutil detach dmg
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.KID3_CI_DST_PKG }}
+          path: .kde-ci-packages/${{ env.KID3_CI_DST_PKG }}
+          if-no-files-found: error
+          retention-days: 3
+
+  kid3_macos_amd64:
+    if: github.event_name == 'workflow_dispatch' && inputs.macos_amd64
+    # Built on an Apple silicon runner like kid3_macos_arm64, build.sh
+    # cross-compiles for Intel if ARCH=x86_64, as on the KDE CI.
+    runs-on: macos-latest
+    timeout-minutes: 180
+    env:
+      ARCH: x86_64
+      KID3_CI_PLATFORM: macos-x86_64
+      KID3_CI_SRC_PKG: "*.dmg"
+      KID3_CI_DST_PKG: kid3-macos-x86_64.dmg
+      KID3_HOMEBREW_PKGS: "cmake ninja autoconf automake libtool xz nasm docbook-xsl p7zip"
+      QTPREFIX: ${{ github.workspace }}/build-macos-x86_64/qt-6.12.1/6.12.1/macos
+    steps: *macos_steps
+
+  kid3_android_arm32:
+    if: github.event_name == 'workflow_dispatch' && inputs.android_armv7
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      ARCH: armv7
+      KID3_CI_PLATFORM: android_armv7
+      KID3_CI_SRC_PKG: "*.apk"
+      KID3_CI_DST_PKG: kid3-android-armv7.apk
+      COMPILER: cross-android
+      QTPREFIX: ${{ github.workspace }}/build-android_armv7/qt-6.5.3/6.5.3/android_armv7
+      QTBINARYDIR: ${{ github.workspace }}/build-android_armv7/qt-6.5.3/6.5.3/gcc_64/bin
+    steps: &android_steps
+      - uses: actions/checkout@v4
+        with:
+          path: kid3
+
+      # The Android Gradle Plugin (AGP) used by Qt 6.5 requires Java 17.
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          # run-cmake.sh generated by build.sh uses /usr/bin/python.
+          sudo apt-get install -y --no-install-recommends \
+            build-essential cmake ninja-build pkg-config perl python3 \
+            python-is-python3 libarchive-tools p7zip-full bzip2 xz-utils wget \
+            autoconf automake libtool xsltproc docbook-xsl \
+            libgl1-mesa-dev libegl1-mesa-dev libxkbcommon-dev libfontconfig1 \
+            libglib2.0-0
+
+      - name: Set up Android SDK and NDK
+        run: |
+          sdk=${ANDROID_HOME:-$ANDROID_SDK_ROOT}
+          sdkmanager=$sdk/cmdline-tools/latest/bin/sdkmanager
+          # We need an Android SDK and NDK compatible with Qt 6.5 or the APK
+          # build stage will fail with aapt2 "RES_TABLE_TYPE_TYPE entry offsets
+          # overlap actual entry data" because the older Android Gradle Plugin
+          # (AGP) cannot parse the resource format used in the Android 15
+          # (API 35) platform package. Remove the newer platforms and build
+          # tools which are preinstalled on the runner.
+          for d in "$sdk"/platforms/*; do
+            test "${d##*/}" = android-33 || rm -rf "$d"
+          done
+          for d in "$sdk"/build-tools/*; do
+            test "${d##*/}" = 33.0.0 || rm -rf "$d"
+          done
+          yes | "$sdkmanager" --licenses >/dev/null || true
+          "$sdkmanager" 'platforms;android-33' 'build-tools;33.0.0' 'ndk;23.1.7779620'
+          {
+            echo "ANDROID_SDK_ROOT=$sdk"
+            echo "ANDROID_API_VERSION=android-33"
+            echo "ANDROID_BUILD_TOOLS_REVISION=33.0.0"
+            echo "ANDROID_NDK_PLATFORM=android-23"
+            echo "ANDROID_NDK=$sdk/ndk/23.1.7779620"
+            echo "ANDROID_NDK_ROOT=$sdk/ndk/23.1.7779620"
+          } >> "$GITHUB_ENV"
+
+      - name: Set up signing key
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_STORE_PASS: ${{ secrets.ANDROID_KEYSTORE_STORE_PASS }}
+          ANDROID_KEYSTORE_KEY_PASS: ${{ secrets.ANDROID_KEYSTORE_KEY_PASS }}
+        run: |
+          if test -n "$ANDROID_KEYSTORE_BASE64"; then
+            # build.sh uses this keystore if it exists.
+            mkdir -p "$HOME/Development"
+            echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$HOME/Development/ufleisch-release-key.keystore"
+            echo "QT_ANDROID_KEYSTORE_STORE_PASS=$ANDROID_KEYSTORE_STORE_PASS" >> "$GITHUB_ENV"
+            if test -n "$ANDROID_KEYSTORE_KEY_PASS"; then
+              echo "QT_ANDROID_KEYSTORE_KEY_PASS=$ANDROID_KEYSTORE_KEY_PASS" >> "$GITHUB_ENV"
+            fi
+            echo "The APK will be signed."
+          else
+            echo "No ANDROID_KEYSTORE_BASE64 secret, the APK will be unsigned."
+          fi
+
+      - name: Increment version code for ARM64 version
+        if: env.ARCH == 'arm64_v8a'
+        run: |
+          sed -i -E 's/(set\(QT_ANDROID_APP_VERSION_CODE) ([0-9]+)\)/echo "\1 $((\2+1)))"/ge' kid3/CMakeLists.txt
+          grep 'set(QT_ANDROID_APP_VERSION_CODE' kid3/CMakeLists.txt
+
+      - name: Cache downloaded sources and built libraries
+        uses: actions/cache@v4
+        with:
+          path: |
+            build-${{ env.KID3_CI_PLATFORM }}/source
+            build-${{ env.KID3_CI_PLATFORM }}/bin
+          key: ${{ env.KID3_CI_PLATFORM }}-${{ hashFiles('kid3/build.sh') }}
+
+      - name: Build
+        run: |
+          mkdir -p build-${KID3_CI_PLATFORM}
+          rm -f build-${KID3_CI_PLATFORM}/kid3/${KID3_CI_SRC_PKG}
+          (cd build-${KID3_CI_PLATFORM} && ../kid3/build.sh)
+          mkdir -p .kde-ci-packages
+          cp -vf build-${KID3_CI_PLATFORM}/kid3/${KID3_CI_SRC_PKG} .kde-ci-packages/${KID3_CI_DST_PKG}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.KID3_CI_DST_PKG }}
+          path: .kde-ci-packages/${{ env.KID3_CI_DST_PKG }}
+          if-no-files-found: error
+          retention-days: 3
+
+  kid3_android_arm64:
+    if: github.event_name == 'workflow_dispatch' && inputs.android_arm64_v8a
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      ARCH: arm64_v8a
+      KID3_CI_PLATFORM: android_arm64_v8a
+      KID3_CI_SRC_PKG: "*.apk"
+      KID3_CI_DST_PKG: kid3-android-arm64_v8a.apk
+      COMPILER: cross-android
+      QTPREFIX: ${{ github.workspace }}/build-android_arm64_v8a/qt-6.5.3/6.5.3/android_arm64_v8a
+      QTBINARYDIR: ${{ github.workspace }}/build-android_arm64_v8a/qt-6.5.3/6.5.3/gcc_64/bin
+    steps: *android_steps
