@@ -398,6 +398,7 @@
           <li xml:lang="ka">Linux-ზე გამოიყენება სისტემის საკუთარი ფაილის დიალოგები და შეიძლება, მორგებული იყოს KDE-ის ფაილის მორგების ჩანართში. ეს საშუალებას აძლევს Flatpak_ის მომხმარებლებს, ჰქონდეთ წვდომა ფაილებთან ~/Download და ~/Music-ის გარეთაც.</li>
           <li xml:lang="lv">Sistēmas datņu dialoglodziņus pēc noklusējuma izmanto arī Linux vidē; KDE variantā tos var konfigurēt datņu iestatījumu cilnē. Tas ļauj Flatpak lietotājiem piekļūt datnēm un mapēm ārpus ~/Downloads un ~/Music.</li>
           <li xml:lang="pt-BR">As caixas de diálogo de arquivos nativas do sistema também são usadas por padrão no Linux e podem ser configuradas na aba de configurações de arquivos da variante KDE. Isso permite que usuários do Flatpak acessem arquivos e pastas fora de ~/Downloads e ~/Music.</li>
+          <li xml:lang="ru">Системные диалоги выбора файлов теперь используются по умолчанию и в Linux; в версии для KDE это настраивается на вкладке параметров файлов. Благодаря этому пользователям Flatpak доступны файлы и папки за пределами ~/Downloads и ~/Music.</li>
           <li xml:lang="sl">Pogovorna okna izvornih sistemskih datotek se privzeto uporabljajo tudi v Linuxu in jih je mogoče konfigurirati v zavihku z nastavitvami datotek različice KDE. To uporabnikom Flatpak omogoča dostop do datotek in map zunaj ~/Downloads in ~/Music.</li>
           <li xml:lang="tr">Yerel sistem dosya iletişim kutuları Linux’ta da varsayılan olarak kullanılır ve KDE sürümünün dosya ayarları sekmesinde yapılandırılabilir. Bu, Flatpak kullanıcılarının ~/Downloads ve ~/Music dışındaki dosya ve klasörlere erişmesine izin verir.</li>
           <li xml:lang="uk">У Linux також типово буде використано загальносистемні діалогові вікна для роботи з файлами; їх можна налаштувати на вкладці параметрів файлів у версії для KDE. Це надає змогу користувачам Flatpak отримувати доступ до файлів і тек за межами каталогів ~/Завантаження та ~/Музика.</li>
@@ -409,6 +410,7 @@
           <li xml:lang="ka">აქვს AIFF-ის საკუთარი ჭდეების, RIFF DISP ფრაგმენტების და მეტი ID3v1 ტექსტის კოდირებების მხარდაჭერა TagLib 2.3.3-ით.</li>
           <li xml:lang="lv">Ar TagLib 2.3.3 atbalstītas AIFF pašas birkas, RIFF DISP gabali un vairāk ID3v1 teksta kodējumu.</li>
           <li xml:lang="pt-BR">Suporte a etiquetas nativas de AIFF, blocos RIFF DISP e mais codificações de texto ID3v1 com o TagLib 2.3.3.</li>
+          <li xml:lang="ru">Поддержка собственных тегов AIFF, чанков RIFF DISP и дополнительных кодировок текста ID3v1 при использовании TagLib 2.3.3.</li>
           <li xml:lang="sl">Podpora za izvorne oznake AIFF, bloke RIFF DISP in dodatne besedilne kodirne sheme ID3v1 v knjižnici TagLib 2.3.3.</li>
           <li xml:lang="tr">TagLib 2.3.3 ile yerel AIFF etiketleri, RIFF DISP parçaları ve daha çok ID3v1 metin kodlaması desteği.</li>
           <li xml:lang="uk">Підтримка власних міток AIFF, блоків RIFF DISP, а також додаткових текстових кодувань ID3v1 у TagLib 2.3.3.</li>
@@ -420,6 +422,7 @@
           <li xml:lang="ka">გაუმჯობესდა წვდომადობა: განსაკუთრებით VoiceOver-თან macOS-ზე.</li>
           <li xml:lang="lv">Uzlabota pieejamība, īpaši ar VoiceOver macOS vidē.</li>
           <li xml:lang="pt-BR">Melhoria da acessibilidade, especialmente com o VoiceOver no macOS.</li>
+          <li xml:lang="ru">Улучшена поддержка специальных возможностей, особенно VoiceOver в macOS.</li>
           <li xml:lang="sl">Izboljša dostopnost, zlasti z uporabo funkcije VoiceOver v sistemu macOS.</li>
           <li xml:lang="tr">Özellikle macOS üzerinde VoiceOver ile erişilebilirlik iyileştirildi.</li>
           <li xml:lang="uk">Удосконалено доступність, особливо при використанні VoiceOver у macOS.</li>
@@ -462,6 +465,7 @@
           <li xml:lang="ka">სწორად მოხდება აუდიოს დამკვრელის დასაკრავი სიის ჩამოყრა, როცა ჩაიტვირთება ახალი საქაღალდე და ფაილის დამმუშავებლების გაშვება, როცა დააწკაპუნებენ ღილაკზე 'გაჩერება'.</li>
           <li xml:lang="lv">Ielādējot jaunu mapi, pareizi atiestata audio atskaņotāja atskaņošanas sarakstu, un, noklikšķinot apturēšanas pogu, atbrīvo datņu turus.</li>
           <li xml:lang="pt-BR">Redefine corretamente a lista de reprodução do reprodutor de áudio ao carregar uma nova pasta e libera os manipuladores de arquivo quando o botão de parada for clicado.</li>
+          <li xml:lang="ru">При загрузке новой папки список воспроизведения аудиопроигрывателя правильно сбрасывается, а при нажатии кнопки остановки освобождаются дескрипторы файлов.</li>
           <li xml:lang="sl">Pravilno ponastavi seznam predvajanja v zvočnem predvajalniku ob nalaganju nove mape, ob kliku na gumb za ustavitev pa sprostite ročice datotek.</li>
           <li xml:lang="tr">Yeni bir klasör yüklendiğinde sesçaların çalma listesi doğru biçimde sıfırlanır ve durdur düğmesine tıklandığında dosya tutamaçları serbest bırakılır.</li>
           <li xml:lang="uk">Реалізоване правильне скидання списку відтворення звукового програвача під час завантаження нової теки та звільнення дескрипторів файлів, коли натискають кнопку зупинки.</li>
@@ -473,6 +477,7 @@
           <li xml:lang="ka">მეტამონაცემების მნიშვნელობებიდან სპეციალური სიმბოლოების მოცილება გატანილ ფაილებში.</li>
           <li xml:lang="lv">Eksportētajās datnēs metadatu vērtībām lieto atsoļa secības.</li>
           <li xml:lang="pt-BR">Aplica escape aos valores de metadados em arquivos exportados.</li>
+          <li xml:lang="ru">Значения метаданных в экспортированных файлах экранируются.</li>
           <li xml:lang="sl">Ubežne vrednosti metapodatkov v izvoženih datotekah.</li>
           <li xml:lang="tr">Dışa aktarılan dosyalarda üst veri değerleri kaçırılır.</li>
           <li xml:lang="uk">Реалізовано екранування значень метаданих в експортованих файлах.</li>
@@ -484,6 +489,7 @@
           <li xml:lang="ka">გასწორდა ავარია არასწორი ინტერატორით MP4 ფაილების წაშლისას.</li>
           <li xml:lang="lv">Salabota avārija nederīga iteratora dēļ, dzēšot MP4 vienumus.</li>
           <li xml:lang="pt-BR">Corrigida falha causada por iterador inválido ao excluir itens MP4.</li>
+          <li xml:lang="ru">Исправлено аварийное завершение из-за недопустимого итератора при удалении элементов MP4.</li>
           <li xml:lang="sl">Odpravljeno sesutje zaradi neveljavnega iteratorja pri brisanju elementov MP4.</li>
           <li xml:lang="tr">MP4 ögeleri silinirken geçersiz yineleyiciden kaynaklanan çökme düzeltildi.</li>
           <li xml:lang="uk">Усунено аварійне завершення роботи за некоректним ітератором при вилученні записів MP4.</li>
@@ -495,6 +501,7 @@
           <li xml:lang="ka">macOS: გასწორდა დუბლირებული ან ნაკლული ფაილების სიის ელემენტები, როცა გამოიყენება Finder-ის ქმედება "გახსნა პროგრამით" მაშინ, როცა ფაილის სახელები არა-ASCII სიმბოლოებს შეიცავს.</li>
           <li xml:lang="lv">macOS: salaboti dublēti vai trūkstoši datņu saraksta ieraksti, ja Finder darbību „Atvērt ar“ lieto datnēm, kuru nosaukumos ir ne-ASCII rakstzīmes.</li>
           <li xml:lang="pt-BR">macOS: Correção de entradas duplicadas ou ausentes na lista de arquivos ao usar a ação "Abrir com" do Finder com nomes de arquivo que contêm caracteres não ASCII.</li>
+          <li xml:lang="ru">macOS: исправлено дублирование или отсутствие файлов в списке при использовании команды «Открыть в программе» в Finder для файлов, в именах которых есть символы не из набора ASCII.</li>
           <li xml:lang="sl">macOS: Odpravljeni so podvojeni ali manjkajoči vnosi na seznamu datotek pri uporabi dejanja »Odpri z« v Finderju z imeni datotek, ki vsebujejo znake, ki niso ASCII.</li>
           <li xml:lang="tr">macOS: Finder’ın “Birlikte Aç” eylemi, adında ASCII dışı karakterler bulunan dosyalarla kullanılırken yinelenen veya eksik dosya listesi girdileri düzeltildi.</li>
           <li xml:lang="uk">macOS: виправлено помилки, через які в списку файлів з'являлися дублікати або зникали пункти при використанні можливості Finder «Відкрити за допомогою» для файлів, у назвах яких є символи, що не належать до набору символів ASCII.</li>
